@@ -187,11 +187,11 @@
     letter-spacing: 0.01em;
   }
 
-  /* WhatsApp float */
+  /* WhatsApp float — bas GAUCHE pour éviter le badge Netlify */
   .wa-float {
     position: fixed;
     bottom: 1.75rem;
-    right: 1.75rem;
+    left: 1.75rem;
     z-index: 999;
     width: 58px;
     height: 58px;
