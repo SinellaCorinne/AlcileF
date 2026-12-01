@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
-import { Menu, X, Phone, ChevronDown } from 'lucide-react';
+import { Menu, X, Phone } from 'lucide-react';
+import logoImg from '../assets/logo.png';
 
 const links = [
   { href: '#accueil',   label: 'Accueil' },
@@ -7,7 +8,7 @@ const links = [
   { href: '#filieres',  label: 'Filières' },
   { href: '#tarifs',    label: 'Tarifs' },
   { href: '#galerie',   label: 'Galerie' },
-  { href: '#equipe',    label: 'Équipe' },
+  { href: '#faq',       label: 'FAQ' },
   { href: '#contact',   label: 'Contact' },
 ];
 
@@ -62,15 +63,11 @@ export default function Navbar() {
             className="flex items-center gap-3 group"
           >
             <div
-              className={`w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-300 ${
-                scrolled
-                  ? 'bg-gradient-to-br from-[#0A2558] to-[#163070]'
-                  : 'bg-white/15 ring-1 ring-white/30'
+              className={`w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-300 overflow-hidden ${
+                scrolled ? 'bg-white ring-1 ring-slate-100 shadow-sm' : 'bg-white/15 ring-1 ring-white/30'
               }`}
             >
-              <span className="text-white font-black text-[10px] leading-none text-center">
-                AS<br />BTP
-              </span>
+              <img src={logoImg} alt="ALCILE SERVICE FORMATION" className="w-full h-full object-cover" />
             </div>
             <div className="leading-none">
               <p className={`font-black text-[13px] tracking-wide transition-colors ${

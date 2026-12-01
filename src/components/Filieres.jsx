@@ -1,64 +1,64 @@
-import { Clock, Award, ArrowRight } from 'lucide-react';
+import { Zap, Thermometer, Wrench, HardHat, Paintbrush, Monitor, ArrowRight } from 'lucide-react';
 import { useInView } from '../hooks/useInView';
 
 const filieres = [
   {
-    emoji: '⚡',
-    gradient: 'from-amber-400 to-orange-500',
-    ring: 'ring-amber-100',
+    Icon: Zap,
+    color: 'text-amber-600',
     bg: 'bg-amber-50',
-    text: 'text-amber-700',
+    ring: 'ring-amber-100',
+    gradient: 'from-amber-400 to-orange-500',
     titre: 'Électricité Générale',
     duree: '24 mois',
-    specialites: ['Électricité bâtiment & industrielle', 'Installations photovoltaïques', 'Réseaux électriques'],
+    specialites: ['Électricité bâtiment & industrielle', 'Installations photovoltaïques', 'Construction de réseaux MT/BT'],
   },
   {
-    emoji: '❄️',
-    gradient: 'from-cyan-400 to-blue-500',
-    ring: 'ring-cyan-100',
+    Icon: Thermometer,
+    color: 'text-cyan-600',
     bg: 'bg-cyan-50',
-    text: 'text-cyan-700',
+    ring: 'ring-cyan-100',
+    gradient: 'from-cyan-400 to-blue-500',
     titre: 'Froid & Climatisation',
     duree: '24 mois',
-    specialites: ['Climatisation bâtiment', 'Chambres froides', 'Maintenance groupes froids'],
+    specialites: ['Climatisation bâtiment & splits', 'Chambres froides', 'Maintenance groupes froids'],
   },
   {
-    emoji: '🔧',
-    gradient: 'from-emerald-400 to-teal-500',
-    ring: 'ring-emerald-100',
+    Icon: Wrench,
+    color: 'text-emerald-600',
     bg: 'bg-emerald-50',
-    text: 'text-emerald-700',
+    ring: 'ring-emerald-100',
+    gradient: 'from-emerald-400 to-teal-500',
     titre: 'Plomberie Générale',
     duree: '24 mois',
     specialites: ['Plomberie sanitaire & industrielle', 'Piscines & châteaux d\'eau', 'Réseaux d\'eau potable'],
   },
   {
-    emoji: '🏗️',
-    gradient: 'from-stone-400 to-red-500',
-    ring: 'ring-stone-100',
+    Icon: HardHat,
+    color: 'text-stone-600',
     bg: 'bg-stone-50',
-    text: 'text-stone-700',
+    ring: 'ring-stone-100',
+    gradient: 'from-stone-400 to-red-500',
     titre: 'Génie Civil',
     sub: 'Maçonnerie & Carrelage',
     duree: '24 mois',
-    specialites: ['Maçonnerie gros œuvre', 'Pose de carrelage', 'Béton armé & finitions'],
+    specialites: ['Maçonnerie gros œuvre & béton armé', 'Pose de carrelage & revêtements', 'Lecture de plans & métrés'],
   },
   {
-    emoji: '🎨',
-    gradient: 'from-pink-400 to-rose-500',
-    ring: 'ring-pink-100',
+    Icon: Paintbrush,
+    color: 'text-pink-600',
     bg: 'bg-pink-50',
-    text: 'text-pink-700',
+    ring: 'ring-pink-100',
+    gradient: 'from-pink-400 to-rose-500',
     titre: 'Peinture & Décoration',
     duree: '24 mois',
-    specialites: ['Peinture intérieure/extérieure', 'Revêtements & enduits', 'Décoration d\'intérieur'],
+    specialites: ['Peinture intérieure & extérieure', 'Enduits, textures & revêtements', 'Décoration d\'intérieur'],
   },
   {
-    emoji: '💻',
-    gradient: 'from-violet-500 to-purple-600',
-    ring: 'ring-violet-100',
+    Icon: Monitor,
+    color: 'text-violet-600',
     bg: 'bg-violet-50',
-    text: 'text-violet-700',
+    ring: 'ring-violet-100',
+    gradient: 'from-violet-500 to-purple-600',
     titre: 'Informatique',
     sub: 'Secrétariat & Graphisme',
     duree: '12 mois',
@@ -75,43 +75,32 @@ function FilierCard({ f, delay }) {
       className={`card reveal-scale ${visible ? 'visible' : ''} flex flex-col h-full`}
       style={{ transitionDelay: `${delay}ms` }}
     >
-      {/* Top band */}
-      <div className={`bg-gradient-to-br ${f.gradient} px-6 py-5 relative`}>
-        <span className="text-4xl">{f.emoji}</span>
-        {f.highlight && (
-          <span className="absolute top-3 right-3 bg-white/25 text-white text-[10px] font-bold tracking-wide px-2.5 py-1 rounded-full">
-            12 mois
-          </span>
-        )}
+      {/* Top */}
+      <div className={`bg-gradient-to-br ${f.gradient} px-6 py-5 flex items-center justify-between`}>
+        <f.Icon size={32} className="text-white" />
+        {f.highlight
+          ? <span className="bg-white/25 text-white text-[10px] font-bold tracking-wide px-2.5 py-1 rounded-full">12 mois</span>
+          : <span className="bg-white/15 text-white text-[10px] font-bold tracking-wide px-2.5 py-1 rounded-full">24 mois</span>
+        }
       </div>
 
-      {/* Body */}
+      {/* Corps */}
       <div className="p-6 flex flex-col flex-1">
-        <h3 className="font-black text-[#0A2558] text-base leading-tight">
-          {f.titre}
-        </h3>
+        <h3 className="font-black text-[#0A2558] text-base leading-tight">{f.titre}</h3>
         {f.sub && <p className="text-slate-400 text-xs mt-0.5">{f.sub}</p>}
 
-        <div className="flex items-center gap-1.5 mt-3 mb-4">
-          <Clock size={12} className="text-[#F97316]" />
-          <span className="text-xs text-slate-500 font-medium">
-            Durée : <strong className="text-slate-700">{f.duree}</strong>
-          </span>
-        </div>
-
-        <ul className="space-y-2 flex-1">
+        <ul className="mt-4 space-y-2 flex-1">
           {f.specialites.map(s => (
             <li key={s} className="flex items-start gap-2 text-xs text-slate-600">
-              <span className="text-[#F97316] font-black mt-0.5">›</span>
+              <span className="text-[#F97316] font-black mt-0.5 shrink-0">›</span>
               <span>{s}</span>
             </li>
           ))}
         </ul>
 
-        {/* Footer */}
-        <div className={`mt-5 flex items-center gap-2 ${f.bg} ${f.ring} ring-1 rounded-xl px-3 py-2`}>
-          <Award size={12} className={f.text} />
-          <span className={`text-xs font-semibold ${f.text}`}>CQM · CQP · AFFP</span>
+        <div className={`mt-5 flex items-center gap-2 ${f.bg} ring-1 ${f.ring} rounded-xl px-3 py-2`}>
+          <f.Icon size={12} className={f.color} />
+          <span className={`text-xs font-semibold ${f.color}`}>CQM · CQP · AFFP</span>
         </div>
       </div>
     </div>
@@ -120,38 +109,37 @@ function FilierCard({ f, delay }) {
 
 export default function Filieres() {
   const [refTitle, visTitle] = useInView();
-  const [refCTA, visCTA]     = useInView();
+  const [refCTA,   visCTA]   = useInView();
 
   return (
     <section id="filieres" className="section-pad bg-[#F8F9FC]">
       <div className="wrap">
 
-        {/* Header */}
         <div ref={refTitle} className={`text-center mb-14 reveal ${visTitle ? 'visible' : ''}`}>
           <p className="eyebrow">Formations</p>
           <h2 className="title">
-            6 filières pour construire<br />
-            ton <span>avenir</span>
+            6 filières pour construire<br />votre <span>avenir</span>
           </h2>
           <p className="lead mx-auto mt-4 text-center">
-            Toutes les filières bâtiment délivrent les diplômes d'État CQM et CQP,
-            reconnus par le Ministère du Bénin.
+            Spécialisés dans les <strong>métiers du Bâtiment</strong> — notre cœur de métier —
+            et l'Informatique. Toutes les filières bâtiment délivrent les diplômes d'État
+            CQM et CQP reconnus par le Ministère du Bénin.
           </p>
         </div>
 
-        {/* Grid */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {filieres.map((f, i) => (
             <FilierCard key={f.titre} f={f} delay={i * 70} />
           ))}
         </div>
 
-        {/* CTA */}
-        <div
-          ref={refCTA}
-          className={`mt-14 flex flex-col sm:flex-row items-center justify-center gap-4 reveal ${visCTA ? 'visible' : ''}`}
-        >
-          <p className="text-slate-500 text-sm">Inscriptions ouvertes — prochaine session disponible</p>
+        <div ref={refCTA} className={`mt-14 flex flex-col sm:flex-row items-center justify-center gap-4 reveal ${visCTA ? 'visible' : ''}`}>
+          {/* Prochaine rentrée avec date réelle */}
+          <div className="bg-white border border-orange-200 rounded-2xl px-6 py-4 text-center">
+            <p className="text-xs text-slate-400 uppercase tracking-wide font-bold mb-1">Prochaine rentrée</p>
+            <p className="font-black text-[#0A2558] text-lg">Janvier 2027</p>
+            <p className="text-xs text-slate-500 mt-0.5">Inscriptions ouvertes dès maintenant</p>
+          </div>
           <button
             onClick={() => document.querySelector('#tarifs')?.scrollIntoView({ behavior: 'smooth' })}
             className="btn btn-primary"

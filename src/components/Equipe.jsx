@@ -17,16 +17,16 @@ const direction = [
   },
   {
     nom: 'Daniel Victor AZAH',
-    poste: 'Directeur Technique',
-    sub: 'Électricité',
-    initiale: 'D',
+    poste: 'Dir. Technique — Électricité',
+    sub: 'Responsable filière électricité',
+    initiale: 'DV',
     gradient: 'from-amber-500 to-orange-500',
   },
   {
     nom: 'Daniel Hector AZAH',
-    poste: 'Directeur Technique',
-    sub: 'Plomberie & Froid',
-    initiale: 'D',
+    poste: 'Dir. Technique — Plomberie & Froid',
+    sub: 'Responsable filières plomberie & froid',
+    initiale: 'DH',
     gradient: 'from-emerald-500 to-teal-600',
   },
 ];

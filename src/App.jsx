@@ -10,6 +10,7 @@ import Video       from './components/Video';
 import Galerie     from './components/Galerie';
 import Temoignages from './components/Temoignages';
 import Equipe      from './components/Equipe';
+import FAQ         from './components/FAQ';
 import Contact     from './components/Contact';
 import Footer      from './components/Footer';
 
@@ -43,6 +44,7 @@ export default function App() {
         <Galerie />
         <Temoignages />
         <Equipe />
+        <FAQ />
         <Contact />
       </main>
       <Footer />

@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { ChevronDown, ChevronUp, Info } from 'lucide-react';
+import { ChevronDown, ChevronUp, Info, AlertCircle } from 'lucide-react';
 import { useInView } from '../hooks/useInView';
 
+/* ⚠️ Ces frais s'ajoutent au coût de formation — ils ne sont PAS inclus dans les totaux */
 const fraisGeneraux = [
   { label: 'Inscription',      montant: '10 000 F' },
   { label: 'Uniforme',         montant: '20 000 F' },
@@ -119,8 +120,8 @@ export default function Tarifs() {
             Tarifs & <span>Modalités</span>
           </h2>
           <p className="lead mx-auto mt-4 text-center">
-            Des frais adaptés, payables en 3 versements.
-            Réduction de 10 % pour les filles.
+            Payable en 3 versements échelonnés. Réduction de 10 % pour les apprenantes.
+            Les frais généraux (inscription, uniforme, kit…) s'ajoutent au coût de formation.
           </p>
         </div>
 
@@ -135,9 +136,14 @@ export default function Tarifs() {
           >
             <div className="flex items-center gap-3">
               <Info size={16} className="text-[#0A2558] shrink-0" />
-              <span className="font-semibold text-sm text-[#0A2558]">
-                Frais généraux — communs à toutes les filières bâtiment
-              </span>
+              <div>
+                <span className="font-semibold text-sm text-[#0A2558]">
+                  Frais généraux — communs à toutes les filières bâtiment
+                </span>
+                <p className="text-xs text-[#F97316] font-semibold mt-0.5">
+                  ⚠️ S'ajoutent au coût de formation — non inclus dans les totaux ci-dessous
+                </p>
+              </div>
             </div>
             {showFrais
               ? <ChevronUp size={16} className="text-slate-400 shrink-0" />
