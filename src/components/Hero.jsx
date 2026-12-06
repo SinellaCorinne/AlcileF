@@ -3,20 +3,19 @@ import { ArrowRight, Award, Users, BookOpen, MapPin } from 'lucide-react';
 import logoImg from '../assets/logo.png';
 
 const stats = [
-  { value: '200+', label: 'Apprenants formés',   icon: Users },
-  { value: '6',    label: 'Filières certifiantes', icon: BookOpen },
-  { value: '2 ans', label: 'Formation bâtiment',  icon: Award },
-  { value: 'Ouédo', label: 'Abomey-Calavi, Bénin', icon: MapPin },
+  { value: '200+',  label: 'Apprenants formés',    icon: Users },
+  { value: '6',     label: 'Filières certifiantes', icon: BookOpen },
+  { value: '2 ans', label: 'Formation bâtiment',    icon: Award },
+  { value: 'Bénin', label: 'Abomey-Calavi',         icon: MapPin },
 ];
 
-/* Chaque entrée : [mot affiché, article à utiliser devant] */
 const metiers = [
-  { mot: 'l\'Électricité',   article: 'de' },
-  { mot: 'la Plomberie',     article: 'de' },
-  { mot: 'la Maçonnerie',    article: 'de' },
-  { mot: 'la Peinture',      article: 'de' },
-  { mot: 'l\'Informatique',  article: 'de' },
-  { mot: 'la Climatisation', article: 'de' },
+  "l'Électricité",
+  'la Plomberie',
+  'la Maçonnerie',
+  'la Peinture',
+  "l'Informatique",
+  'la Climatisation',
 ];
 
 export default function Hero() {
@@ -41,67 +40,96 @@ export default function Hero() {
       id="accueil"
       className="relative min-h-screen flex items-center overflow-hidden"
     >
-      {/* BG */}
+      {/* Arrière-plan */}
       <div className="absolute inset-0 bg-gradient-to-br from-[#0A2558] via-[#061840] to-[#0d1f3c]" />
-      <div className="absolute top-0 right-0 w-[650px] h-[650px] rounded-full bg-[#F97316]/6 blur-[100px] pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-[500px] h-[500px] rounded-full bg-blue-500/8 blur-[80px] pointer-events-none" />
-      <div className="absolute top-24 right-16 w-80 h-80 rounded-full border border-white/4 animate-spin-slow pointer-events-none hidden xl:block" style={{ borderStyle: 'dashed' }} />
-      <div className="absolute top-32 right-24 w-64 h-64 rounded-full border border-[#F97316]/8 animate-spin-slow pointer-events-none hidden xl:block" style={{ animationDirection: 'reverse', animationDuration: '30s' }} />
+      <div className="absolute top-0 right-0 w-96 h-96 rounded-full bg-[#F97316]/6 blur-[80px] pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-80 h-80 rounded-full bg-blue-500/8 blur-[60px] pointer-events-none" />
+      {/* Cercles déco — desktop uniquement */}
+      <div className="absolute top-24 right-16 w-72 h-72 rounded-full border border-white/4 animate-spin-slow pointer-events-none hidden xl:block" style={{ borderStyle: 'dashed' }} />
+      <div className="absolute top-32 right-24 w-56 h-56 rounded-full border border-[#F97316]/8 animate-spin-slow pointer-events-none hidden xl:block" style={{ animationDirection: 'reverse', animationDuration: '30s' }} />
+      {/* Grille */}
       <div className="absolute inset-0 opacity-[0.03] pointer-events-none" style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,1) 1px,transparent 1px)', backgroundSize: '60px 60px' }} />
 
-      <div className="wrap relative z-10 pt-28 pb-20">
-        <div className="grid lg:grid-cols-[1fr_420px] xl:grid-cols-[1fr_480px] gap-16 items-center">
+      {/* Contenu */}
+      <div className="wrap relative z-10" style={{ paddingTop: 'clamp(6rem, 12vw, 8rem)', paddingBottom: 'clamp(4rem, 8vw, 6rem)' }}>
 
-          {/* ── Gauche ── */}
-          <div>
-            {/* Badge agrément complet */}
-            <div
-              className="inline-flex items-center gap-2 bg-white/8 border border-white/12 text-orange-200 text-xs font-semibold uppercase tracking-widest px-4 py-2 rounded-full mb-8"
-              style={{ animation: 'fadeInUp 0.6s ease both' }}
-            >
-              <Award size={11} />
-              Agréé MESTFP · N°&nbsp;042/MESTFP/DC/SGM/DIPIQ/DESTFP/DPAF/SGSI/SA/028SGG23
+        <div className="grid lg:grid-cols-[1fr_400px] xl:grid-cols-[1fr_460px] gap-10 xl:gap-16 items-center">
+
+          {/* ── Colonne gauche ── */}
+          <div style={{ animation: 'fadeInUp 0.7s ease both' }}>
+
+            {/* Badge agrément — version courte sur mobile, complète sur desktop */}
+            <div className="inline-flex items-center gap-2 bg-white/8 border border-white/12 text-orange-200 font-semibold uppercase tracking-widest rounded-full mb-6 px-3 py-2" style={{ fontSize: 'clamp(0.6rem, 1.2vw, 0.72rem)' }}>
+              <Award size={10} className="shrink-0" />
+              <span className="sm:hidden">Agréé Ministère du Bénin · 2023</span>
+              <span className="hidden sm:inline">Agréé MESTFP · N° 042/MESTFP/DC/SGM/DIPIQ/DESTFP/DPAF/SGSI/SA/028SGG23</span>
             </div>
 
             {/* Titre */}
             <h1
-              className="text-white font-black leading-[1.08] mb-5"
-              style={{ fontSize: 'clamp(2.2rem, 5vw, 3.8rem)', letterSpacing: '-0.03em', animation: 'fadeInUp 0.7s ease 0.1s both' }}
+              className="text-white font-black mb-5"
+              style={{
+                fontSize: 'clamp(1.9rem, 5.5vw, 3.8rem)',
+                lineHeight: 1.1,
+                letterSpacing: '-0.02em',
+                animation: 'fadeInUp 0.7s ease 0.1s both',
+              }}
             >
-              Votre avenir commence<br />
+              Votre avenir commence<br className="hidden sm:block" />{' '}
               par les métiers{' '}
               <span
-                className="text-[#F97316]"
-                style={{ transition: 'opacity 0.3s ease', opacity: fade ? 1 : 0, display: 'inline-block', minWidth: '240px' }}
+                className="text-[#F97316] block sm:inline"
+                style={{
+                  transition: 'opacity 0.3s ease',
+                  opacity: fade ? 1 : 0,
+                }}
               >
-                {metiers[idx].mot}
+                {metiers[idx]}
               </span>
             </h1>
 
+            {/* Sous-titre */}
             <p
-              className="text-white/65 leading-relaxed mb-3"
-              style={{ fontSize: 'clamp(0.95rem, 1.6vw, 1.1rem)', animation: 'fadeInUp 0.7s ease 0.2s both', maxWidth: '520px' }}
+              className="text-white/70 leading-relaxed mb-3"
+              style={{
+                fontSize: 'clamp(0.9rem, 1.6vw, 1.05rem)',
+                animation: 'fadeInUp 0.7s ease 0.2s both',
+                maxWidth: '500px',
+              }}
             >
               Centre de Formation Professionnelle à Abomey‑Calavi, Bénin.
               Spécialisé dans les <strong className="text-white">métiers du Bâtiment</strong> et de l'Informatique.
               Diplômes d'État reconnus (CQM &amp; CQP).
             </p>
 
-            {/* Sigles expliqués */}
+            {/* Sigles */}
             <p
-              className="text-white/40 text-xs mb-8 leading-relaxed"
-              style={{ animation: 'fadeInUp 0.7s ease 0.22s both', maxWidth: '480px' }}
+              className="text-white/40 leading-relaxed mb-6"
+              style={{
+                fontSize: 'clamp(0.65rem, 1.1vw, 0.75rem)',
+                animation: 'fadeInUp 0.7s ease 0.22s both',
+                maxWidth: '480px',
+              }}
             >
-              CQM = Certificat de Qualification aux Métiers · CQP = Certificat de Qualification Professionnelle · AFFP = Attestation de Fin de Formation Professionnelle
+              CQM = Certificat de Qualification aux Métiers &nbsp;·&nbsp;
+              CQP = Certificat de Qualification Professionnelle &nbsp;·&nbsp;
+              AFFP = Attestation de Fin de Formation Professionnelle
             </p>
 
-            <p className="text-orange-300 font-semibold italic text-base mb-10" style={{ animation: 'fadeInUp 0.7s ease 0.25s both' }}>
+            <p
+              className="text-orange-300 font-semibold italic mb-8"
+              style={{ fontSize: 'clamp(0.85rem, 1.4vw, 1rem)', animation: 'fadeInUp 0.7s ease 0.25s both' }}
+            >
               « Demain s'invente avec Nous »
             </p>
 
-            <div className="flex flex-wrap gap-3" style={{ animation: 'fadeInUp 0.7s ease 0.3s both' }}>
+            {/* Boutons */}
+            <div
+              className="flex flex-wrap gap-3"
+              style={{ animation: 'fadeInUp 0.7s ease 0.3s both' }}
+            >
               <button onClick={() => scrollTo('#filieres')} className="btn btn-primary">
-                Découvrir nos formations
+                Nos formations
                 <ArrowRight size={15} />
               </button>
               <button onClick={() => scrollTo('#contact')} className="btn btn-outline-white">
@@ -110,39 +138,57 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* ── Droite — logo ── */}
-          <div className="hidden lg:block" style={{ animation: 'fadeInUp 0.8s ease 0.4s both, float 4s ease-in-out 1.2s infinite' }}>
-            <div className="relative">
+          {/* ── Colonne droite — logo (desktop uniquement) ── */}
+          <div
+            className="hidden lg:flex justify-center"
+            style={{ animation: 'fadeInUp 0.8s ease 0.4s both, float 4s ease-in-out 1.2s infinite' }}
+          >
+            <div className="relative w-full max-w-xs">
               <div className="absolute -inset-6 rounded-3xl bg-[#F97316]/15 blur-3xl" />
-              <div className="relative bg-white/8 backdrop-blur-sm border border-white/12 rounded-3xl overflow-hidden shadow-2xl p-6 flex flex-col items-center gap-4">
-                <div className="w-60 h-60 rounded-full overflow-hidden bg-white shadow-xl ring-4 ring-[#F97316]/30">
-                  <img src={logoImg} alt="Logo ALCILE SERVICE FORMATION" className="w-full h-full object-cover" />
+              <div className="relative bg-white/8 backdrop-blur-sm border border-white/12 rounded-3xl shadow-2xl p-6 flex flex-col items-center gap-4">
+                <div className="w-52 h-52 rounded-full overflow-hidden bg-white shadow-xl ring-4 ring-[#F97316]/30">
+                  <img
+                    src={logoImg}
+                    alt="Logo ALCILE SERVICE FORMATION"
+                    className="w-full h-full object-cover"
+                  />
                 </div>
                 <div className="w-full bg-white/90 backdrop-blur-sm rounded-2xl px-4 py-3 text-center">
                   <p className="font-black text-[#0A2558] text-sm leading-tight">ALCILE SERVICE FORMATION</p>
-                  <p className="text-[#F97316] text-xs font-semibold mt-0.5">Centre de formation agréé · Ouédo, Abomey-Calavi</p>
+                  <p className="text-[#F97316] text-xs font-semibold mt-0.5">Centre agréé · Ouédo, Abomey-Calavi</p>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Stats */}
-        <div className="mt-20 grid grid-cols-2 lg:grid-cols-4 gap-3" style={{ animation: 'fadeInUp 0.8s ease 0.5s both' }}>
+        {/* ── Stats ── */}
+        <div
+          className="grid grid-cols-2 md:grid-cols-4 gap-3"
+          style={{
+            marginTop: 'clamp(3rem, 6vw, 5rem)',
+            animation: 'fadeInUp 0.8s ease 0.5s both',
+          }}
+        >
           {stats.map(({ value, label, icon: Icon }) => (
-            <div key={label} className="flex items-center gap-4 bg-white/6 border border-white/8 rounded-2xl px-5 py-4 hover:bg-white/10 transition-all">
-              <div className="w-10 h-10 rounded-xl bg-[#F97316]/15 flex items-center justify-center shrink-0">
-                <Icon size={18} className="text-[#F97316]" />
+            <div
+              key={label}
+              className="flex items-center gap-3 bg-white/6 border border-white/8 rounded-2xl hover:bg-white/10 transition-all"
+              style={{ padding: 'clamp(0.75rem, 2vw, 1.1rem) clamp(0.75rem, 2.5vw, 1.25rem)' }}
+            >
+              <div className="w-9 h-9 rounded-xl bg-[#F97316]/15 flex items-center justify-center shrink-0">
+                <Icon size={16} className="text-[#F97316]" />
               </div>
-              <div>
-                <p className="text-white font-black text-xl leading-none">{value}</p>
-                <p className="text-white/50 text-xs mt-1 leading-tight">{label}</p>
+              <div className="min-w-0">
+                <p className="text-white font-black leading-none" style={{ fontSize: 'clamp(1rem, 2.5vw, 1.3rem)' }}>{value}</p>
+                <p className="text-white/50 leading-tight mt-0.5" style={{ fontSize: 'clamp(0.6rem, 1vw, 0.72rem)' }}>{label}</p>
               </div>
             </div>
           ))}
         </div>
       </div>
 
+      {/* Vague */}
       <div className="wave-bottom">
         <svg viewBox="0 0 1440 70" preserveAspectRatio="none" fill="white" xmlns="http://www.w3.org/2000/svg">
           <path d="M0,40 C240,80 480,0 720,40 C960,80 1200,10 1440,40 L1440,70 L0,70 Z" />
