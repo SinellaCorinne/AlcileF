@@ -1,4 +1,8 @@
 import './App.css';
+import { useEffect, useState, lazy, Suspense } from 'react';
+
+// Chargement différé du Studio (ne pèse pas sur le bundle principal)
+const StudioPage = lazy(() => import('./studio/StudioPage'));
 
 import Navbar      from './components/Navbar';
 import Hero        from './components/Hero';
@@ -7,6 +11,7 @@ import Filieres    from './components/Filieres';
 import Tarifs      from './components/Tarifs';
 import Conditions  from './components/Conditions';
 import Video       from './components/Video';
+import Actualites  from './components/Actualites';
 import Galerie     from './components/Galerie';
 import Temoignages from './components/Temoignages';
 import Equipe      from './components/Equipe';
@@ -33,12 +38,43 @@ function WhatsAppFloat() {
   );
 }
 
+/* Route simple sans react-router : /admin → Studio, reste → site */
+function usePath() {
+  const [path, setPath] = useState(window.location.pathname);
+  useEffect(() => {
+    const onPop = () => setPath(window.location.pathname);
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
+  return path;
+}
+
 export default function App() {
+  const path = usePath();
+
+  /* ── Route /admin → Studio Sanity ── */
+  if (path.startsWith('/admin')) {
+    return (
+      <Suspense fallback={
+        <div className="flex items-center justify-center h-screen bg-[#0A2558]">
+          <div className="text-center text-white">
+            <div className="w-10 h-10 border-4 border-[#F97316] border-t-transparent rounded-full animate-spin mx-auto mb-4" />
+            <p className="text-sm font-semibold">Chargement du panneau d'administration…</p>
+          </div>
+        </div>
+      }>
+        <StudioPage />
+      </Suspense>
+    );
+  }
+
+  /* ── Route principale ── */
   return (
     <>
       <Navbar />
       <main>
         <Hero />
+        <Actualites />
         <About />
         <Filieres />
         <Tarifs />

@@ -14,13 +14,13 @@ const WhatsAppIcon = () => (
 );
 
 const navLinks = [
-  { href: '#accueil',   label: 'Accueil' },
-  { href: '#a-propos',  label: 'À propos' },
-  { href: '#filieres',  label: 'Filières' },
-  { href: '#tarifs',    label: 'Tarifs' },
-  { href: '#galerie',   label: 'Galerie' },
-  { href: '#faq',       label: 'FAQ' },
-  { href: '#contact',   label: 'Contact' },
+  { href: '#accueil',    label: 'Accueil' },
+  { href: '#actualites', label: 'Actualités' },
+  { href: '#filieres',   label: 'Filières' },
+  { href: '#tarifs',     label: 'Tarifs' },
+  { href: '#galerie',    label: 'Galerie' },
+  { href: '#faq',        label: 'FAQ' },
+  { href: '#contact',    label: 'Contact' },
 ];
 
 const filieres = [
