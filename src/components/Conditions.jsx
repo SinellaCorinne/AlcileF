@@ -1,4 +1,4 @@
-import { FileText, Package, Download, CheckCircle } from 'lucide-react';
+import { FileText, Package, Download, CheckCircle, Briefcase } from 'lucide-react';
 import { useInView } from '../hooks/useInView';
 import prospectusImg from '../assets/images/WhatsApp Image 2026-12-01 at 20.23.38 (2).jpeg';
 
@@ -6,9 +6,9 @@ const dossier = [
   'Fiche d\'inscription à retirer au secrétariat',
   'Preuve de la dernière année scolaire',
   'Copie de l\'acte de naissance sécurisé',
-  'Six (06) photos d\'identité',
+  'Huit (08) photos d\'identité',
   'Deux (02) cartables à sangle',
-  'Une (01) ramette de papier A4',
+  'Une (01) ramette de papier A4 par an',
 ];
 
 const fournitures_btp = [
@@ -49,44 +49,72 @@ export default function Conditions() {
           </p>
         </div>
 
-        {/* 3 cards */}
+        {/* 4 cards */}
         <div
           ref={refCards}
-          className={`grid md:grid-cols-3 gap-6 mb-14 stagger ${visCards ? '' : ''}`}
+          className={`grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-14`}
         >
-          {/* Conditions */}
+          {/* Conditions générales */}
           <div className={`card reveal-scale ${visCards ? 'visible' : ''} p-7`} style={{ transitionDelay: '0ms' }}>
             <div className="w-12 h-12 bg-[#0A2558]/8 rounded-2xl flex items-center justify-center mb-5">
               <FileText size={20} className="text-[#0A2558]" />
             </div>
-            <h3 className="font-black text-[#0A2558] text-lg mb-4">Conditions générales</h3>
-            <ul className="space-y-4">
+            <h3 className="font-black text-[#0A2558] text-base mb-4">Conditions générales</h3>
+            <ul className="space-y-3">
               {[
                 ['Niveau scolaire', 'CEP · BEPC · BAC & Plus'],
-                ['Âge minimum', '14 ans'],
-                ['Nationalité', 'Béninois & Étrangers'],
+                ['Âge minimum',     '14 ans'],
+                ['Nationalité',     'Béninois & Étrangers'],
               ].map(([lbl, val]) => (
                 <li key={lbl} className="flex items-start gap-3">
                   <div className="w-1.5 h-1.5 rounded-full bg-[#F97316] mt-2 shrink-0" />
                   <div>
                     <p className="text-sm font-semibold text-slate-700">{lbl}</p>
-                    <p className="text-sm text-slate-500">{val}</p>
+                    <p className="text-xs text-slate-500">{val}</p>
                   </div>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Dossier */}
-          <div className={`card reveal-scale ${visCards ? 'visible' : ''} p-7`} style={{ transitionDelay: '80ms' }}>
+          {/* Stage professionnel */}
+          <div className={`card reveal-scale ${visCards ? 'visible' : ''} p-7 border-[#F97316]/30`} style={{ transitionDelay: '80ms', borderColor: 'rgba(249,115,22,0.25)' }}>
             <div className="w-12 h-12 bg-orange-50 rounded-2xl flex items-center justify-center mb-5">
-              <FileText size={20} className="text-[#F97316]" />
+              <Briefcase size={20} className="text-[#F97316]" />
             </div>
-            <h3 className="font-black text-[#0A2558] text-lg mb-4">Dossier à fournir</h3>
-            <ul className="space-y-2.5">
+            <h3 className="font-black text-[#0A2558] text-base mb-4">Stage professionnel</h3>
+            <ul className="space-y-3">
+              {[
+                ['Durée',       '2 mois par an'],
+                ['Fréquence',   'Annuel au cours de la formation'],
+                ['Lieu',        'Entreprise ou structure partenaire'],
+                ['Objectif',    'Mise en pratique sur le terrain réel'],
+                ['Encadrement', 'Suivi par le centre et l\'entreprise'],
+              ].map(([lbl, val]) => (
+                <li key={lbl} className="flex items-start gap-3">
+                  <div className="w-1.5 h-1.5 rounded-full bg-[#F97316] mt-2 shrink-0" />
+                  <div>
+                    <p className="text-xs font-semibold text-slate-700">{lbl}</p>
+                    <p className="text-xs text-slate-500">{val}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-4 bg-orange-50 rounded-xl px-3 py-2 text-xs text-[#F97316] font-semibold">
+              🏭 Garanti pour chaque apprenant
+            </div>
+          </div>
+
+          {/* Dossier */}
+          <div className={`card reveal-scale ${visCards ? 'visible' : ''} p-7`} style={{ transitionDelay: '160ms' }}>
+            <div className="w-12 h-12 bg-blue-50 rounded-2xl flex items-center justify-center mb-5">
+              <FileText size={20} className="text-blue-600" />
+            </div>
+            <h3 className="font-black text-[#0A2558] text-base mb-4">Dossier à fournir</h3>
+            <ul className="space-y-2">
               {dossier.map(d => (
-                <li key={d} className="flex items-start gap-2.5 text-sm text-slate-600">
-                  <CheckCircle size={15} className="text-[#F97316] mt-0.5 shrink-0" />
+                <li key={d} className="flex items-start gap-2.5 text-xs text-slate-600">
+                  <CheckCircle size={13} className="text-[#F97316] mt-0.5 shrink-0" />
                   <span>{d}</span>
                 </li>
               ))}
@@ -94,16 +122,16 @@ export default function Conditions() {
           </div>
 
           {/* Fournitures */}
-          <div className={`card reveal-scale ${visCards ? 'visible' : ''} p-7`} style={{ transitionDelay: '160ms' }}>
-            <div className="w-12 h-12 bg-blue-50 rounded-2xl flex items-center justify-center mb-5">
-              <Package size={20} className="text-blue-600" />
+          <div className={`card reveal-scale ${visCards ? 'visible' : ''} p-7`} style={{ transitionDelay: '240ms' }}>
+            <div className="w-12 h-12 bg-purple-50 rounded-2xl flex items-center justify-center mb-5">
+              <Package size={20} className="text-purple-600" />
             </div>
-            <h3 className="font-black text-[#0A2558] text-lg mb-4">Fournitures</h3>
+            <h3 className="font-black text-[#0A2558] text-base mb-4">Fournitures</h3>
             <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-2">Bâtiment</p>
-            <ul className="space-y-1.5 mb-5">
+            <ul className="space-y-1.5 mb-4">
               {fournitures_btp.map(f => (
                 <li key={f} className="flex items-start gap-2 text-xs text-slate-600">
-                  <span className="text-[#F97316] font-bold mt-0.5">•</span>{f}
+                  <span className="text-[#F97316] font-bold mt-0.5 shrink-0">•</span>{f}
                 </li>
               ))}
             </ul>
@@ -111,7 +139,7 @@ export default function Conditions() {
             <ul className="space-y-1.5">
               {fournitures_info.map(f => (
                 <li key={f} className="flex items-start gap-2 text-xs text-slate-600">
-                  <span className="text-violet-500 font-bold mt-0.5">•</span>{f}
+                  <span className="text-violet-500 font-bold mt-0.5 shrink-0">•</span>{f}
                 </li>
               ))}
             </ul>

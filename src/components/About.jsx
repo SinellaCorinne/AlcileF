@@ -3,7 +3,7 @@ import { useInView } from '../hooks/useInView';
 
 const avantages = [
   'Réduction de 10 % de scolarité pour les apprenantes',
-  'Stages en entreprise garantis pour chaque apprenant',
+  '2 mois de stage professionnel annuel en entreprise ou structure partenaire',
   'Diplômes d\'État (CQM & CQP) + Attestation du Centre (AFFP)',
   'Accompagnement à la création d\'entreprise à l\'issue de la formation',
   'Hébergement disponible pour les apprenants venant de loin',

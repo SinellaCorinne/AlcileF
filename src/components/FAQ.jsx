@@ -25,7 +25,7 @@ const faqs = [
   },
   {
     q: 'Est-ce qu\'il y a des stages en entreprise ?',
-    r: 'Oui, les stages en entreprise sont garantis pour tous les apprenants. Le centre entretient des partenariats avec des entreprises du secteur BTP pour faciliter l\'insertion professionnelle.',
+    r: 'Oui. Chaque apprenant effectue 2 mois de stage professionnel par an au cours de sa formation, dans une entreprise ou une structure partenaire du centre. Ce stage est encadré conjointement par le centre et l\'entreprise d\'accueil, et constitue une partie essentielle de la formation pratique.',
   },
   {
     q: 'Les filles peuvent-elles s\'inscrire dans les filières bâtiment ?',
