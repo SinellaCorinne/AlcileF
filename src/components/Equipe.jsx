@@ -1,5 +1,6 @@
 import { useInView } from '../hooks/useInView';
 
+/* ── Direction (6 membres) ── */
 const direction = [
   {
     nom: 'Alfred Gontrand AZA',
@@ -11,13 +12,31 @@ const direction = [
     gradient: 'linear-gradient(135deg, #0A2558 0%, #163070 100%)',
   },
   {
-    nom: 'Bénédicte HOUENOU',
-    poste: 'Directrice des Études',
-    sub: 'Pédagogie & Formation',
-    initiales: 'BH',
+    nom: 'Lauréat Alcile AZAH',
+    poste: "Président du Conseil d'Administration",
+    sub: 'Administration générale',
+    initiales: 'LA',
+    accent: '#7c3aed',
+    accentLight: '#ede9fe',
+    gradient: 'linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%)',
+  },
+  {
+    nom: 'Mme Mathilde VIEYRA',
+    poste: "Membre du Conseil d'Administration",
+    sub: 'Administration',
+    initiales: 'MV',
     accent: '#db2777',
     accentLight: '#fce7f3',
     gradient: 'linear-gradient(135deg, #ec4899 0%, #be185d 100%)',
+  },
+  {
+    nom: 'Ghislaine AVOGNON',
+    poste: 'Directrice des Études',
+    sub: 'Pédagogie & Formation',
+    initiales: 'GA',
+    accent: '#0891b2',
+    accentLight: '#e0f2fe',
+    gradient: 'linear-gradient(135deg, #06b6d4 0%, #0891b2 100%)',
   },
   {
     nom: 'Daniel Victor AZAH',
@@ -39,66 +58,99 @@ const direction = [
   },
 ];
 
+/* ── Administration ── */
 const admin = [
-  { nom: 'Annette BESSANH',      poste: 'Secrétaire administrative', initiales: 'AB', color: '#6366f1' },
-  { nom: 'Donatien AMOUSSOU',    poste: 'Surveillant général',       initiales: 'DA', color: '#0A2558' },
-  { nom: 'Samuel BOTON',         poste: 'Comptable',                 initiales: 'SB', color: '#0891b2' },
-  { nom: 'Charlotte DJITRINOU',  poste: 'Magasinière',               initiales: 'CD', color: '#7c3aed' },
-  { nom: 'Abariki HAMA',         poste: 'Gardien',                   initiales: 'AH', color: '#374151' },
+  { nom: 'Annette BESSANH',      poste: 'DRH & Assistante de Direction', initiales: 'AB', color: '#6366f1', bg: '#eef2ff' },
+  { nom: 'Hamoudath DJALADO',    poste: 'Secrétaire administrative',      initiales: 'HD', color: '#0A2558', bg: '#e8eef8' },
+  { nom: 'Donatien AMOUSSOU',    poste: 'Surveillant général',            initiales: 'DA', color: '#0891b2', bg: '#e0f2fe' },
+  { nom: 'Samuel BOTON',         poste: 'Comptable',                      initiales: 'SB', color: '#059669', bg: '#d1fae5' },
+  { nom: 'Charlotte DJITRINOU',  poste: 'Magasinière',                    initiales: 'CD', color: '#7c3aed', bg: '#ede9fe' },
+  { nom: 'Abariki HAMA',         poste: 'Gardien',                        initiales: 'AH', color: '#374151', bg: '#f1f5f9' },
 ];
 
+/* ── Corps enseignant ── */
 const formateurs = [
-  { nom: 'Didier Isaac AZOKLI',       metier: 'Électricité',  color: '#d97706', bg: '#fef3c7' },
-  { nom: 'Donald M. ZEVOUNOU',        metier: 'Électricité',  color: '#d97706', bg: '#fef3c7' },
-  { nom: 'Sylvain T. KOBONGO',        metier: 'Électricité',  color: '#d97706', bg: '#fef3c7' },
-  { nom: 'Narcisse HOUESSINON',       metier: 'Froid & Clim', color: '#0891b2', bg: '#e0f2fe' },
-  { nom: 'Hermann DJITRINOU',         metier: 'Froid & Clim', color: '#0891b2', bg: '#e0f2fe' },
-  { nom: 'Casimir AMOUZOUN',          metier: 'Froid & Clim', color: '#0891b2', bg: '#e0f2fe' },
-  { nom: 'Landry EGLOUI',             metier: 'Plomberie',    color: '#059669', bg: '#d1fae5' },
-  { nom: 'Rodrigue C. A. S. ADJOU',   metier: 'Plomberie',    color: '#059669', bg: '#d1fae5' },
-  { nom: 'Annick OBA',                metier: 'Plomberie',    color: '#059669', bg: '#d1fae5' },
+  { nom: 'Didier Isaac AZOKLI',       metier: 'Électricité',             color: '#d97706', bg: '#fef3c7' },
+  { nom: 'Donald M. ZEVOUNOU',        metier: 'Électricité',             color: '#d97706', bg: '#fef3c7' },
+  { nom: 'Bares ANAGONOU',            metier: 'Électricité',             color: '#d97706', bg: '#fef3c7' },
+  { nom: 'Narcisse HOUESSINON',       metier: 'Froid & Climatisation',   color: '#0891b2', bg: '#e0f2fe' },
+  { nom: 'Hermann DJITRINOU',         metier: 'Froid & Climatisation',   color: '#0891b2', bg: '#e0f2fe' },
+  { nom: 'Casimir AMOUZOUN',          metier: 'Froid & Climatisation',   color: '#0891b2', bg: '#e0f2fe' },
+  { nom: 'Michel ADJALALA',           metier: 'Plomberie',               color: '#059669', bg: '#d1fae5' },
+  { nom: 'Rodrigue C. A. S. ADJOU',   metier: 'Plomberie',               color: '#059669', bg: '#d1fae5' },
+  { nom: 'Daniel Hector AZA',         metier: 'Plomberie',               color: '#059669', bg: '#d1fae5' },
+  { nom: 'Auriac OUINSAVI',           metier: 'Peinture & Décoration',   color: '#db2777', bg: '#fce7f3' },
+  { nom: 'Eric KAHOUNDE',             metier: 'Peinture & Décoration',   color: '#db2777', bg: '#fce7f3' },
+  { nom: 'Sophie KPAVODE',            metier: 'Maçonnerie & Carrelage',  color: '#7c3aed', bg: '#ede9fe' },
+  { nom: "Joseph d'ALMEIDA",          metier: 'Maçonnerie & Carrelage',  color: '#7c3aed', bg: '#ede9fe' },
+  { nom: 'Saturnin M. TAKOLODJOU',    metier: 'Menuiserie Bois & Alu.',  color: '#ea580c', bg: '#fff7ed' },
 ];
 
-/* Carte direction — style magazine avec grande initiale */
+/* ── Carte direction ── */
 function DirectionCard({ p, delay }) {
   const [ref, vis] = useInView();
   return (
     <div
       ref={ref}
-      className={`reveal-scale ${vis ? 'visible' : ''} group relative bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-100 hover:shadow-xl hover:-translate-y-2 transition-all duration-300`}
+      className={`reveal-scale ${vis ? 'visible' : ''} group bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-100 hover:shadow-xl hover:-translate-y-2 transition-all duration-300`}
       style={{ transitionDelay: `${delay}ms` }}
     >
-      {/* Bande colorée haute */}
-      <div
-        className="h-28 relative overflow-hidden"
-        style={{ background: p.gradient }}
-      >
-        {/* Cercle décoratif */}
-        <div className="absolute -top-6 -right-6 w-28 h-28 rounded-full bg-white/10" />
-        <div className="absolute -bottom-4 -left-4 w-20 h-20 rounded-full bg-white/8" />
+      {/* Bande colorée */}
+      <div className="h-24 relative overflow-hidden" style={{ background: p.gradient }}>
+        <div className="absolute -top-5 -right-5 w-24 h-24 rounded-full bg-white/10" />
+        <div className="absolute -bottom-3 -left-3 w-16 h-16 rounded-full bg-white/8" />
       </div>
 
       {/* Avatar chevauchant */}
-      <div className="flex justify-center" style={{ marginTop: '-2.75rem' }}>
+      <div className="flex justify-center" style={{ marginTop: '-2.5rem' }}>
         <div
-          className="w-20 h-20 rounded-2xl flex items-center justify-center shadow-lg ring-4 ring-white font-black text-white text-xl"
+          className="w-16 h-16 rounded-2xl flex items-center justify-center shadow-lg ring-4 ring-white font-black text-white text-base"
           style={{ background: p.gradient }}
         >
           {p.initiales}
         </div>
       </div>
 
-      {/* Contenu */}
-      <div className="px-5 pb-6 pt-3 text-center">
-        <p className="font-black text-[#0A2558] text-sm leading-tight mt-1">{p.nom}</p>
+      {/* Texte */}
+      <div className="px-4 pb-5 pt-2 text-center">
+        <p className="font-black text-[#0A2558] text-sm leading-tight">{p.nom}</p>
         <span
-          className="inline-block mt-2 text-xs font-bold px-3 py-1 rounded-full"
+          className="inline-block mt-2 text-[11px] font-bold px-2.5 py-1 rounded-full leading-tight"
           style={{ color: p.accent, background: p.accentLight }}
         >
           {p.poste}
         </span>
-        <p className="text-slate-400 text-xs mt-2">{p.sub}</p>
+        <p className="text-slate-400 text-xs mt-1.5">{p.sub}</p>
       </div>
+    </div>
+  );
+}
+
+/* ── Ligne admin/formateur ── */
+function PersonRow({ p, delay, visible }) {
+  return (
+    <div
+      className={`reveal ${visible ? 'visible' : ''} flex items-center gap-3 bg-white rounded-2xl px-4 py-3.5 border border-slate-100 hover:shadow-md hover:-translate-y-0.5 transition-all`}
+      style={{ transitionDelay: `${delay}ms` }}
+    >
+      <div
+        className="w-9 h-9 rounded-xl flex items-center justify-center text-xs font-black shrink-0"
+        style={{ color: p.color, background: p.bg || '#f1f5f9' }}
+      >
+        {p.initiales || p.nom.charAt(0)}
+      </div>
+      <div className="min-w-0 flex-1">
+        <p className="font-semibold text-[#0A2558] text-sm truncate">{p.nom}</p>
+        <p className="text-slate-400 text-xs mt-0.5 truncate">{p.poste || p.metier}</p>
+      </div>
+      {p.metier && (
+        <span
+          className="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 hidden sm:block"
+          style={{ color: p.color, background: p.bg }}
+        >
+          {p.metier}
+        </span>
+      )}
     </div>
   );
 }
@@ -109,26 +161,36 @@ export default function Equipe() {
   const [refFmt,   visFmt]   = useInView();
 
   return (
-    <section id="equipe" className="section-pad" style={{ background: '#f8f9fc' }}>
+    <section id="equipe" className="section-pad bg-[#F8F9FC]">
       <div className="wrap">
 
         {/* Header */}
-        <div ref={refTitle} className={`text-center mb-16 reveal ${visTitle ? 'visible' : ''}`}>
+        <div ref={refTitle} className={`text-center mb-14 reveal ${visTitle ? 'visible' : ''}`}>
           <p className="eyebrow">Notre équipe</p>
           <h2 className="title">
             Les visages derrière <span>ALCILE</span>
           </h2>
           <p className="lead mx-auto mt-4 text-center">
-            Des professionnels du terrain, formateurs et gestionnaires,
-            tous engagés pour votre réussite.
+            Direction, administration et corps enseignant — tous engagés pour votre réussite.
           </p>
         </div>
 
-        {/* ── Direction ── */}
-        <p className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-5">Direction</p>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-16">
-          {direction.map((p, i) => (
+        {/* ── Direction — 6 membres, grille 3+3 ── */}
+        <div className="flex items-center gap-3 mb-6">
+          <div className="w-1 h-6 rounded-full bg-[#F97316]" />
+          <p className="text-xs font-bold uppercase tracking-widest text-slate-400">Direction & Conseil</p>
+        </div>
+
+        {/* Ligne 1 — Fondateur + CA (3 membres) */}
+        <div className="grid sm:grid-cols-3 gap-4 mb-4">
+          {direction.slice(0, 3).map((p, i) => (
             <DirectionCard key={p.nom} p={p} delay={i * 80} />
+          ))}
+        </div>
+        {/* Ligne 2 — Dir. Études + 2 Dir. Techniques (3 membres) */}
+        <div className="grid sm:grid-cols-3 gap-4 mb-14">
+          {direction.slice(3, 6).map((p, i) => (
+            <DirectionCard key={p.nom} p={p} delay={(i + 3) * 80} />
           ))}
         </div>
 
@@ -141,57 +203,24 @@ export default function Equipe() {
               <div className="w-1 h-6 rounded-full bg-[#F97316]" />
               <p className="text-xs font-bold uppercase tracking-widest text-slate-400">Administration</p>
             </div>
-            <div className="space-y-3">
+            <div className="space-y-2.5">
               {admin.map((p, i) => (
-                <div
-                  key={p.nom}
-                  className={`reveal ${visAdmin ? 'visible' : ''} flex items-center gap-4 bg-white rounded-2xl px-5 py-4 border border-slate-100 hover:shadow-md hover:border-slate-200 hover:-translate-y-0.5 transition-all`}
-                  style={{ transitionDelay: `${i * 60}ms` }}
-                >
-                  <div
-                    className="w-10 h-10 rounded-xl flex items-center justify-center text-white text-xs font-black shrink-0"
-                    style={{ background: p.color }}
-                  >
-                    {p.initiales}
-                  </div>
-                  <div>
-                    <p className="font-semibold text-[#0A2558] text-sm">{p.nom}</p>
-                    <p className="text-slate-400 text-xs mt-0.5">{p.poste}</p>
-                  </div>
-                </div>
+                <PersonRow key={p.nom} p={p} delay={i * 55} visible={visAdmin} />
               ))}
             </div>
           </div>
 
-          {/* Formateurs */}
+          {/* Corps enseignant */}
           <div ref={refFmt}>
             <div className="flex items-center gap-3 mb-5">
               <div className="w-1 h-6 rounded-full bg-[#0A2558]" />
-              <p className="text-xs font-bold uppercase tracking-widest text-slate-400">Corps enseignant</p>
+              <p className="text-xs font-bold uppercase tracking-widest text-slate-400">
+                Corps enseignant ({formateurs.length} formateurs)
+              </p>
             </div>
-            <div className="space-y-3">
+            <div className="space-y-2.5">
               {formateurs.map((p, i) => (
-                <div
-                  key={p.nom}
-                  className={`reveal ${visFmt ? 'visible' : ''} flex items-center gap-4 bg-white rounded-2xl px-5 py-3.5 border border-slate-100 hover:shadow-md hover:border-slate-200 hover:-translate-y-0.5 transition-all`}
-                  style={{ transitionDelay: `${i * 50}ms` }}
-                >
-                  <div
-                    className="w-10 h-10 rounded-xl flex items-center justify-center text-xs font-black shrink-0"
-                    style={{ color: p.color, background: p.bg }}
-                  >
-                    {p.nom.charAt(0)}
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <p className="font-semibold text-[#0A2558] text-sm truncate">{p.nom}</p>
-                    <span
-                      className="text-xs font-semibold px-2 py-0.5 rounded-full inline-block mt-0.5"
-                      style={{ color: p.color, background: p.bg }}
-                    >
-                      {p.metier}
-                    </span>
-                  </div>
-                </div>
+                <PersonRow key={p.nom} p={p} delay={i * 40} visible={visFmt} />
               ))}
             </div>
           </div>

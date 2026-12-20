@@ -15,13 +15,14 @@ const WhatsAppIcon = () => (
 );
 
 const navLinks = [
-  { href: '#accueil',    label: 'Accueil' },
-  { href: '#actualites', label: 'Actualités' },
-  { href: '#filieres',   label: 'Filières' },
-  { href: '#tarifs',     label: 'Tarifs' },
-  { href: '#galerie',    label: 'Galerie' },
-  { href: '#faq',        label: 'FAQ' },
-  { href: '#contact',    label: 'Contact' },
+  { href: '#accueil',     label: 'Accueil' },
+  { href: '#actualites',  label: 'Actualités' },
+  { href: '#filieres',    label: 'Filières' },
+  { href: '#tarifs',      label: 'Tarifs' },
+  { href: '#partenaires', label: 'Partenaires' },
+  { href: '#galerie',     label: 'Galerie' },
+  { href: '#faq',         label: 'FAQ' },
+  { href: '#contact',     label: 'Contact' },
 ];
 
 const filieres = FILIERES_COURTES;
@@ -149,8 +150,8 @@ export default function Footer() {
                     <a href="tel:+22901974629​05" className="block text-white/75 hover:text-white text-sm transition-colors">
                       +229 01 97 46 29 05
                     </a>
-                    <a href="tel:+22901444295​40" className="block text-white/75 hover:text-white text-sm transition-colors">
-                      +229 01 44 42 95 40
+                    <a href="tel:+2290195959825" className="block text-white/75 hover:text-white text-sm transition-colors">
+                      +229 01 95 95 98 25
                     </a>
                   </div>
                 </li>
