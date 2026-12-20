@@ -27,7 +27,8 @@ export const QUERY_ACTUALITES = `
     datePublication,
     resume,
     imageUne { asset, alt, hotspot, crop },
-    "nbPhotos": count(galerie)
+    "nbPhotos": count(galerie),
+    "nbVideos": count(videos)
   }
 `;
 
@@ -41,6 +42,14 @@ export const QUERY_ACTUALITE_BY_SLUG = `
     resume,
     imageUne { asset, alt },
     contenu,
-    galerie[] { asset, alt }
+    galerie[] { asset, alt },
+    videos[] {
+      _type,
+      _key,
+      titre,
+      miniature { asset, alt },
+      "fichierUrl": fichier.asset->url,
+      url
+    }
   }
 `;

@@ -118,7 +118,7 @@ export default function Navbar() {
             }`}
           >
             <Phone size={14} />
-            01 97 46 29 05
+            +229 01 97 46 29 05
           </a>
 
           {/* Burger */}
@@ -177,7 +177,7 @@ export default function Navbar() {
           </nav>
           <div className="p-4 border-t border-slate-100 mt-auto">
             <a href="tel:+22901974629​05" className="btn btn-primary w-full justify-center">
-              <Phone size={14} /> Appeler maintenant
+              <Phone size={14} /> +229 01 97 46 29 05
             </a>
           </div>
         </div>

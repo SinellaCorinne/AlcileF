@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Calendar, Tag, Images, ArrowRight, X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Calendar, Images, ArrowRight, X, ChevronLeft, ChevronRight, Play, Video } from 'lucide-react';
 import { useInView } from '../hooks/useInView';
 import { client, urlFor, QUERY_ACTUALITES, QUERY_ACTUALITE_BY_SLUG } from '../lib/sanity';
 
@@ -8,6 +8,7 @@ const CATEGORIES = {
   annonce:     { label: 'Annonce',     emoji: '📢', color: 'text-blue-700',   bg: 'bg-blue-50',   border: 'border-blue-100' },
   evenement:   { label: 'Événement',   emoji: '🎓', color: 'text-orange-700', bg: 'bg-orange-50', border: 'border-orange-100' },
   photos:      { label: 'Photos',      emoji: '📸', color: 'text-pink-700',   bg: 'bg-pink-50',   border: 'border-pink-100' },
+  video:       { label: 'Vidéo',       emoji: '🎬', color: 'text-red-700',    bg: 'bg-red-50',    border: 'border-red-100' },
   resultats:   { label: 'Résultats',   emoji: '🏆', color: 'text-yellow-700', bg: 'bg-yellow-50', border: 'border-yellow-100' },
   information: { label: 'Information', emoji: '📋', color: 'text-slate-700',  bg: 'bg-slate-50',  border: 'border-slate-100' },
 };
@@ -17,6 +18,12 @@ function formatDate(iso) {
   return new Date(iso).toLocaleDateString('fr-FR', {
     day: 'numeric', month: 'long', year: 'numeric',
   });
+}
+
+function extractYoutubeId(url) {
+  if (!url) return '';
+  const match = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([^&\n?#]+)/);
+  return match ? match[1] : '';
 }
 
 /* ── Carte actualité ── */
@@ -56,6 +63,13 @@ function ActualiteCard({ article, onClick, delay }) {
           <div className="absolute top-3 right-3 flex items-center gap-1 bg-black/50 text-white text-xs font-bold px-2 py-1 rounded-full">
             <Images size={11} />
             <span>{article.nbPhotos}</span>
+          </div>
+        )}
+        {/* Badge vidéo */}
+        {article.nbVideos > 0 && (
+          <div className="absolute bottom-3 right-3 flex items-center gap-1 bg-red-600/90 text-white text-xs font-bold px-2 py-1 rounded-full">
+            <Play size={10} fill="white" />
+            <span>{article.nbVideos} vidéo{article.nbVideos > 1 ? 's' : ''}</span>
           </div>
         )}
       </div>
@@ -196,7 +210,7 @@ function ArticleModal({ slug, onClose }) {
                 return null;
               })}
 
-              {/* Galerie */}
+              {/* Galerie photos */}
               {article.galerie?.length > 0 && (
                 <div className="mt-6">
                   <p className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-3 flex items-center gap-2">
@@ -216,6 +230,72 @@ function ArticleModal({ slug, onClose }) {
                           loading="lazy"
                         />
                       </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Vidéos */}
+              {article.videos?.length > 0 && (
+                <div className="mt-6">
+                  <p className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-3 flex items-center gap-2">
+                    <Play size={13} /> Vidéos ({article.videos.length})
+                  </p>
+                  <div className="space-y-4">
+                    {article.videos.map((v, i) => (
+                      <div key={v._key || i} className="rounded-2xl overflow-hidden bg-slate-900">
+                        {v._type === 'videoFichier' && v.fichierUrl ? (
+                          <>
+                            {v.titre && (
+                              <p className="text-white text-sm font-semibold px-4 pt-3 pb-1">{v.titre}</p>
+                            )}
+                            <video
+                              src={v.fichierUrl}
+                              controls
+                              playsInline
+                              preload="metadata"
+                              className="w-full max-h-72 object-contain"
+                              poster={v.miniature?.asset ? urlFor(v.miniature).width(640).url() : undefined}
+                            >
+                              Votre navigateur ne prend pas en charge la lecture vidéo.
+                            </video>
+                          </>
+                        ) : v._type === 'videoLien' && v.url ? (
+                          <>
+                            {v.titre && (
+                              <p className="text-white text-sm font-semibold px-4 pt-3 pb-2">{v.titre}</p>
+                            )}
+                            {/* YouTube embed */}
+                            {v.url.includes('youtube.com') || v.url.includes('youtu.be') ? (
+                              <div className="relative aspect-video">
+                                <iframe
+                                  src={`https://www.youtube.com/embed/${extractYoutubeId(v.url)}`}
+                                  title={v.titre || 'Vidéo YouTube'}
+                                  className="w-full h-full"
+                                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                  allowFullScreen
+                                />
+                              </div>
+                            ) : (
+                              /* Autres liens : bouton */
+                              <a
+                                href={v.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="flex items-center gap-3 p-4 hover:bg-slate-800 transition-colors"
+                              >
+                                <div className="w-10 h-10 rounded-xl bg-red-600 flex items-center justify-center shrink-0">
+                                  <Play size={18} fill="white" className="text-white" />
+                                </div>
+                                <div>
+                                  <p className="text-white text-sm font-semibold">{v.titre || 'Regarder la vidéo'}</p>
+                                  <p className="text-slate-400 text-xs truncate max-w-xs">{v.url}</p>
+                                </div>
+                              </a>
+                            )}
+                          </>
+                        ) : null}
+                      </div>
                     ))}
                   </div>
                 </div>
