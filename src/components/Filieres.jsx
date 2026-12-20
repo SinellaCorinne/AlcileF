@@ -1,4 +1,4 @@
-import { Zap, Thermometer, Wrench, HardHat, Paintbrush, Monitor, ArrowRight } from 'lucide-react';
+import { Zap, Thermometer, Wrench, HardHat, Paintbrush, Monitor, Hammer, ArrowRight } from 'lucide-react';
 import { useInView } from '../hooks/useInView';
 
 const filieres = [
@@ -30,7 +30,7 @@ const filieres = [
     gradient: 'from-emerald-400 to-teal-500',
     titre: 'Plomberie Générale',
     duree: '24 mois',
-    specialites: ['Plomberie sanitaire & industrielle', 'Piscines & châteaux d\'eau', 'Réseaux d\'eau potable'],
+    specialites: ['Plomberie sanitaire & industrielle', "Piscines & châteaux d'eau", "Réseaux d'eau potable"],
   },
   {
     Icon: HardHat,
@@ -51,7 +51,18 @@ const filieres = [
     gradient: 'from-pink-400 to-rose-500',
     titre: 'Peinture & Décoration',
     duree: '24 mois',
-    specialites: ['Peinture intérieure & extérieure', 'Enduits, textures & revêtements', 'Décoration d\'intérieur'],
+    specialites: ["Peinture intérieure & extérieure", 'Enduits, textures & revêtements', "Décoration d'intérieur"],
+  },
+  {
+    Icon: Hammer,
+    color: 'text-orange-700',
+    bg: 'bg-orange-50',
+    ring: 'ring-orange-100',
+    gradient: 'from-orange-400 to-amber-600',
+    titre: 'Menuiserie',
+    sub: 'Bois & Aluminium',
+    duree: '24 mois',
+    specialites: ['Fabrication de portes & fenêtres', 'Menuiserie bois : meubles & charpente', 'Menuiserie aluminium : facades & vérandas'],
   },
   {
     Icon: Monitor,
@@ -118,7 +129,7 @@ export default function Filieres() {
         <div ref={refTitle} className={`text-center mb-14 reveal ${visTitle ? 'visible' : ''}`}>
           <p className="eyebrow">Formations</p>
           <h2 className="title">
-            6 filières pour construire<br />votre <span>avenir</span>
+            7 filières pour construire<br />votre <span>avenir</span>
           </h2>
           <p className="lead mx-auto mt-4 text-center">
             Spécialisés dans les <strong>métiers du Bâtiment</strong> — notre cœur de métier —
