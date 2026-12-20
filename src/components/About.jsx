@@ -14,7 +14,7 @@ const infra = [
   { icon: Building2,     value: '4',   label: 'Salles de cours',  sub: 'dont 1 informatique' },
   { icon: Wrench,        value: '4',   label: 'Salles de TP',     sub: '30 apprenants / salle' },
   { icon: GraduationCap, value: '22',  label: 'Places hébergement', sub: 'apprenants éloignés' },
-  { icon: Hammer,        value: '11',  label: 'Formateurs',       sub: 'professionnels terrain' },
+  { icon: Hammer,        value: '16',  label: 'Formateurs',       sub: 'professionnels terrain' },
 ];
 
 export default function About() {
