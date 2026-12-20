@@ -33,7 +33,7 @@ const faqs = [
   },
   {
     q: 'Quand a lieu la prochaine rentrée ?',
-    r: 'La prochaine rentrée est prévue en Janvier 2027. Les inscriptions sont ouvertes dès maintenant. Contactez le secrétariat ou remplissez le formulaire en ligne pour réserver votre place.',
+    r: 'Le centre organise deux rentrées par an : en janvier (4 janvier) et en septembre (1er septembre). Les inscriptions sont ouvertes en continu. Contactez le secrétariat ou remplissez le formulaire en ligne pour réserver votre place.',
   },
 ];
 

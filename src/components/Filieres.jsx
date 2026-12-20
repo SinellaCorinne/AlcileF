@@ -1,6 +1,25 @@
 import { Zap, Thermometer, Wrench, HardHat, Paintbrush, Monitor, Hammer, ArrowRight } from 'lucide-react';
 import { useInView } from '../hooks/useInView';
 
+/* Calcule automatiquement la prochaine rentrée :
+   - Avant/pendant le 4 janvier     → affiche "4 Janvier <année>"
+   - Du 5 janvier au 31 août        → affiche "Septembre <même année>"
+   - Du 1er septembre au 31 décembre → affiche "Janvier <année+1>"        */
+function prochaineRentree() {
+  const now     = new Date();
+  const year    = now.getFullYear();
+  const janDate = new Date(year, 0, 4);  // 4 janvier
+  const sepDate = new Date(year, 8, 1);  // 1er septembre
+
+  if (now <= janDate) {
+    return { label: `4 Janvier ${year}`, urgence: true };
+  } else if (now < sepDate) {
+    return { label: `Septembre ${year}`, urgence: false };
+  } else {
+    return { label: `Janvier ${year + 1}`, urgence: false };
+  }
+}
+
 const filieres = [
   {
     Icon: Zap,
@@ -74,7 +93,7 @@ const filieres = [
     sub: 'Secrétariat & Graphisme',
     duree: '12 mois',
     highlight: true,
-    specialites: ['Word · Excel · PowerPoint · Publisher', 'Photoshop · InDesign · Graphisme', 'Secrétariat bureautique'],
+    specialites: ['Word · Excel · PowerPoint · Publisher', 'Photoshop · InDesign · Graphisme', 'Secrétariat bureautique','Intelligence Artificielle'],
   },
 ];
 
@@ -145,12 +164,23 @@ export default function Filieres() {
         </div>
 
         <div ref={refCTA} className={`mt-14 flex flex-col sm:flex-row items-center justify-center gap-4 reveal ${visCTA ? 'visible' : ''}`}>
-          {/* Prochaine rentrée avec date réelle */}
-          <div className="bg-white border border-orange-200 rounded-2xl px-6 py-4 text-center">
-            <p className="text-xs text-slate-400 uppercase tracking-wide font-bold mb-1">Prochaine rentrée</p>
-            <p className="font-black text-[#0A2558] text-lg">Janvier 2027</p>
-            <p className="text-xs text-slate-500 mt-0.5">Inscriptions ouvertes dès maintenant</p>
-          </div>
+          {/* Prochaine rentrée — calculée automatiquement */}
+          {(() => {
+            const { label, urgence } = prochaineRentree();
+            return (
+              <div className={`border rounded-2xl px-6 py-4 text-center ${urgence ? 'bg-orange-50 border-orange-300' : 'bg-white border-orange-200'}`}>
+                <p className="text-xs text-slate-400 uppercase tracking-wide font-bold mb-1">
+                  Prochaine rentrée
+                </p>
+                <p className={`font-black text-lg ${urgence ? 'text-[#F97316]' : 'text-[#0A2558]'}`}>
+                  {label}
+                </p>
+                <p className="text-xs text-slate-500 mt-0.5">
+                  {urgence ? '🔴 Inscriptions en cours !' : 'Inscriptions ouvertes dès maintenant'}
+                </p>
+              </div>
+            );
+          })()}
           <button
             onClick={() => document.querySelector('#tarifs')?.scrollIntoView({ behavior: 'smooth' })}
             className="btn btn-primary"

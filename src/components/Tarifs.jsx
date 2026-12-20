@@ -4,12 +4,13 @@ import { useInView } from '../hooks/useInView';
 
 /* ⚠️ Ces frais s'ajoutent au coût de formation — ils ne sont PAS inclus dans les totaux */
 const fraisGeneraux = [
-  { label: 'Inscription',      montant: '10 000 F' },
-  { label: 'Uniforme',         montant: '20 000 F' },
-  { label: 'Tenue de sport',   montant: '2 000 F' },
-  { label: 'Kit de formation', montant: '50 000 F' },
-  { label: 'EPI',              montant: '25 000 F' },
-  { label: 'Assurance',        montant: '2 000 F' },
+  { label: 'Inscription',        montant: '10 000 F' },
+  { label: 'Uniforme',           montant: '20 000 F' },
+  { label: 'Tenue de sport',     montant: '2 000 F' },
+  { label: 'Kit de formation',   montant: '50 000 F' },
+  { label: 'EPI',                montant: '25 000 F' },
+  { label: 'Assurance',          montant: '2 000 F' },
+  { label: 'Sortie pédagogique', montant: '10 000 F' },
 ];
 
 const tarifs = [
@@ -25,7 +26,7 @@ const tarifs = [
   },
   {
     genre: 'Fille',
-    badge: '−10 %',
+    badge: '',
     total: '350 000',
     accentBg: 'bg-[#F97316]',
     accentText: 'text-white',
@@ -186,7 +187,7 @@ export default function Tarifs() {
                   <p className="text-white/60 text-xs mt-0.5">Secrétariat & Graphisme · 1 an</p>
                 </div>
                 <div className="text-right">
-                  <p className="font-black text-2xl leading-none">120 000</p>
+                  <p className="font-black text-2xl leading-none">150 000</p>
                   <p className="text-white/60 text-xs">F CFA total</p>
                 </div>
               </div>
