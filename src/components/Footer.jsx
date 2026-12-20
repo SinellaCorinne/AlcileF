@@ -1,5 +1,6 @@
 import { Phone, Mail, MapPin, ArrowUp } from 'lucide-react';
 import logoImg from '../assets/logo.png';
+import { FILIERES_COURTES } from '../lib/filieres';
 
 const FacebookIcon = () => (
   <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4" aria-hidden="true">
@@ -23,14 +24,7 @@ const navLinks = [
   { href: '#contact',    label: 'Contact' },
 ];
 
-const filieres = [
-  'Électricité générale',
-  'Froid & Climatisation',
-  'Plomberie générale',
-  'Génie Civil',
-  'Peinture & Décoration',
-  'Informatique',
-];
+const filieres = FILIERES_COURTES;
 
 export default function Footer() {
   const nav = href => {

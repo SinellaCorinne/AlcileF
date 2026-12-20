@@ -51,6 +51,14 @@ const temoignages = [
     initiale: 'I',
     color: 'bg-blue-500',
   },
+  {
+    nom: 'Prosper ATINDEHOU',
+    metier: 'Menuisier aluminium',
+    filiere: 'Menuiserie Bois & Aluminium · Promo 2024',
+    texte: "La filière menuiserie m'a ouvert des portes incroyables. Je fabrique maintenant des fenêtres et portes aluminium pour des particuliers et des entreprises. Le centre m'a vraiment formé au niveau professionnel.",
+    initiale: 'P',
+    color: 'bg-orange-500',
+  },
 ];
 
 export default function Temoignages() {

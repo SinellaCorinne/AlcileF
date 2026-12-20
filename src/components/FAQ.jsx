@@ -21,7 +21,7 @@ const faqs = [
   },
   {
     q: 'Quelle est la durée des formations ?',
-    r: 'Les filières bâtiment (Électricité, Plomberie, Froid & Climatisation, Génie Civil, Peinture) durent 24 mois. La filière Informatique / Secrétariat & Graphisme dure 12 mois.',
+    r: 'Les 6 filières bâtiment (Électricité, Plomberie, Froid & Climatisation, Génie Civil, Peinture & Décoration, Menuiserie Bois & Aluminium) durent chacune 24 mois. La filière Informatique / Secrétariat & Graphisme dure 12 mois.',
   },
   {
     q: 'Est-ce qu\'il y a des stages en entreprise ?',

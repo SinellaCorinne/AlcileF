@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Phone, Mail, MapPin, Clock, Send, CheckCircle } from 'lucide-react';
 import { useInView } from '../hooks/useInView';
+import { FILIERES } from '../lib/filieres';
 
 const infoItems = [
   {
@@ -33,14 +34,7 @@ const infoItems = [
   },
 ];
 
-const filieres = [
-  'Électricité générale',
-  'Froid & Climatisation',
-  'Plomberie générale',
-  'Génie Civil — Maçonnerie & Carrelage',
-  'Peinture & Décoration',
-  'Informatique — Secrétariat & Graphisme',
-];
+const filieres = FILIERES;
 
 export default function Contact() {
   const [form, setForm]       = useState({ nom: '', tel: '', email: '', filiere: '', message: '' });
