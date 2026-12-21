@@ -11,6 +11,7 @@ import Filieres    from './components/Filieres';
 import Tarifs      from './components/Tarifs';
 import Conditions  from './components/Conditions';
 import Partenaires from './components/Partenaires';
+import Distinctions from './components/Distinctions';
 import Video       from './components/Video';
 import Actualites  from './components/Actualites';
 import Galerie     from './components/Galerie';
@@ -81,6 +82,7 @@ export default function App() {
         <Tarifs />
         <Conditions />
         <Partenaires />
+        <Distinctions />
         <Video />
         <Galerie />
         <Temoignages />

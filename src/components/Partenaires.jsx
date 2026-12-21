@@ -1,53 +1,29 @@
-import { Handshake, Building2, ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { useInView } from '../hooks/useInView';
 
-/*
-  Ajoutez vos partenaires ici.
-  Chaque entrée : { nom, secteur, description }
-  Si vous avez un logo, remplacez `initiales` par un import d'image.
-*/
-const partenaires = [
-  {
-    initiales: 'BTP',
-    nom: 'Entreprises BTP Locales',
-    secteur: 'Bâtiment & Travaux Publics',
-    description: 'Sociétés de construction et de génie civil qui accueillent nos apprenants en stage et recrutent nos diplômés.',
-    color: '#0A2558',
-    bg: '#e8eef8',
-  },
-  {
-    initiales: 'ÉLEC',
-    nom: 'Installateurs Électriciens',
-    secteur: 'Électricité & Énergie solaire',
-    description: 'Entreprises spécialisées en installation électrique, réseaux et énergies renouvelables partenaires pour les stages.',
-    color: '#d97706',
-    bg: '#fef3c7',
-  },
-  {
-    initiales: 'FROID',
-    nom: 'Sociétés Froid & Clim',
-    secteur: 'Climatisation & Réfrigération',
-    description: 'Entreprises de maintenance et installation de systèmes de climatisation et de réfrigération.',
-    color: '#0891b2',
-    bg: '#e0f2fe',
-  },
-  {
-    initiales: 'INFO',
-    nom: 'Structures Informatiques',
-    secteur: 'Informatique & Bureautique',
-    description: 'Cabinets et entreprises du secteur numérique qui accueillent les apprenants en informatique et graphisme.',
-    color: '#7c3aed',
-    bg: '#ede9fe',
-  },
-];
+/* ── Images partenaires réelles ── */
+import p1  from '../assets/images/photos/partenaire1.jpeg';
+import p2  from '../assets/images/photos/partenaire2.jpeg';
+import p3  from '../assets/images/photos/partenaires3.jpeg';
+import p4  from '../assets/images/photos/partenaire4.jpeg';
+import p5  from '../assets/images/photos/partenaire5.jpeg';
+import p6  from '../assets/images/photos/partenaire6.jpeg';
+import p7  from '../assets/images/photos/partenaire7.jpeg';
+import p8  from '../assets/images/photos/partenaire8.jpeg';
+import p9  from '../assets/images/photos/partenaire9.jpeg';
+import p10 from '../assets/images/photos/partenaire10.jpeg';
+import p11 from '../assets/images/photos/partenaire11.jpeg';
+
+const logos = [p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11];
+/* Dupliqué pour le défilement infini */
+const loopLogos = [...logos, ...logos];
 
 export default function Partenaires() {
   const [refTitle, visTitle] = useInView();
-  const [refCards, visCards] = useInView();
   const [refCTA,   visCTA]   = useInView();
 
   return (
-    <section id="partenaires" className="section-pad bg-white">
+    <section id="partenaires" className="section-pad bg-white overflow-hidden">
       <div className="wrap">
 
         {/* Header */}
@@ -63,8 +39,8 @@ export default function Partenaires() {
           </p>
         </div>
 
-        {/* Bannière chiffres */}
-        <div className={`reveal ${visTitle ? 'visible' : ''} grid grid-cols-3 gap-4 mb-14 max-w-xl mx-auto`}>
+        {/* Stats */}
+        <div className={`reveal ${visTitle ? 'visible' : ''} grid grid-cols-3 gap-4 mb-14 max-w-lg mx-auto`}>
           {[
             { val: '2 mois', lbl: 'de stage / an' },
             { val: '100 %', lbl: 'stage garanti' },
@@ -76,51 +52,49 @@ export default function Partenaires() {
             </div>
           ))}
         </div>
+      </div>
 
-        {/* Cartes partenaires */}
-        <div
-          ref={refCards}
-          className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-14"
-        >
-          {partenaires.map((p, i) => (
-            <div
-              key={p.nom}
-              className={`card reveal-scale ${visCards ? 'visible' : ''} p-6 flex flex-col`}
-              style={{ transitionDelay: `${i * 80}ms` }}
-            >
-              {/* Logo / initiales */}
+      {/* ── Bande défilante infinie ── */}
+      <div className="relative mb-14">
+        {/* Dégradés latéraux */}
+        <div className="absolute left-0 top-0 h-full w-24 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none" />
+        <div className="absolute right-0 top-0 h-full w-24 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none" />
+
+        <div className="overflow-hidden">
+          <div
+            className="flex gap-6 items-center"
+            style={{
+              width: 'max-content',
+              animation: 'scrollLogos 28s linear infinite',
+            }}
+          >
+            {loopLogos.map((src, i) => (
               <div
-                className="w-14 h-14 rounded-2xl flex items-center justify-center font-black text-sm mb-5 shrink-0"
-                style={{ color: p.color, background: p.bg }}
+                key={i}
+                className="w-32 h-20 bg-[#F8F9FC] border border-slate-100 rounded-2xl overflow-hidden flex items-center justify-center shrink-0 hover:border-[#F97316]/40 hover:shadow-md transition-all"
               >
-                {p.initiales}
+                <img
+                  src={src}
+                  alt={`Partenaire ${(i % logos.length) + 1}`}
+                  className="w-full h-full object-cover"
+                  loading="lazy"
+                />
               </div>
-              <h3 className="font-black text-[#0A2558] text-sm leading-tight mb-1">{p.nom}</h3>
-              <span
-                className="text-xs font-semibold px-2 py-0.5 rounded-full inline-block mb-3 w-fit"
-                style={{ color: p.color, background: p.bg }}
-              >
-                {p.secteur}
-              </span>
-              <p className="text-slate-500 text-xs leading-relaxed flex-1">{p.description}</p>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
+      </div>
 
-        {/* CTA — devenir partenaire */}
+      {/* CTA */}
+      <div className="wrap">
         <div ref={refCTA} className={`reveal ${visCTA ? 'visible' : ''}`}>
           <div className="bg-gradient-to-r from-[#0A2558] to-[#163070] rounded-3xl p-8 md:p-10 text-white flex flex-col md:flex-row items-center justify-between gap-6">
-            <div className="flex items-start gap-5">
-              <div className="w-14 h-14 bg-white/10 rounded-2xl flex items-center justify-center shrink-0">
-                <Handshake size={28} className="text-[#F97316]" />
-              </div>
-              <div>
-                <h3 className="font-black text-xl mb-1">Votre entreprise peut devenir partenaire</h3>
-                <p className="text-white/65 text-sm leading-relaxed max-w-md">
-                  Accueillez nos apprenants en stage, participez à leur formation terrain
-                  et bénéficiez d'un vivier de techniciens qualifiés pour vos recrutements.
-                </p>
-              </div>
+            <div>
+              <h3 className="font-black text-xl mb-2">Votre entreprise peut devenir partenaire</h3>
+              <p className="text-white/60 text-sm leading-relaxed max-w-md">
+                Accueillez nos apprenants en stage, participez à leur formation terrain
+                et bénéficiez d'un vivier de techniciens qualifiés pour vos recrutements.
+              </p>
             </div>
             <a
               href="#contact"
@@ -132,8 +106,14 @@ export default function Partenaires() {
             </a>
           </div>
         </div>
-
       </div>
+
+      <style>{`
+        @keyframes scrollLogos {
+          0%   { transform: translateX(0); }
+          100% { transform: translateX(-50%); }
+        }
+      `}</style>
     </section>
   );
 }

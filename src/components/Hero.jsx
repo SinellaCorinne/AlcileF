@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ArrowRight, Award, Users, BookOpen, MapPin, Phone } from 'lucide-react';
-import logoImg from '../assets/logo.png';
+import logoFormation from '../assets/logo.png';
+import logoBtp from '../assets/logo_btp.jpeg';
 
 const stats = [
   { value: '150+',  label: 'Apprenants formés',    icon: Users },
@@ -201,19 +202,22 @@ export default function Hero() {
             className="hidden lg:flex justify-center"
             style={{ animation: 'fadeInUp 0.8s ease 0.4s both, float 4s ease-in-out 1.2s infinite' }}
           >
-            <div className="relative w-full max-w-xs">
+            <div className="relative w-full max-w-sm">
               <div className="absolute -inset-6 rounded-3xl bg-[#F97316]/15 blur-3xl" />
               <div className="relative bg-white/8 backdrop-blur-sm border border-white/12 rounded-3xl shadow-2xl p-6 flex flex-col items-center gap-4">
-                <div className="w-52 h-52 rounded-full overflow-hidden bg-white shadow-xl ring-4 ring-[#F97316]/30">
-                  <img
-                    src={logoImg}
-                    alt="Logo ALCILE SERVICE FORMATION"
-                    className="w-full h-full object-cover"
-                  />
+                {/* Deux logos côte à côte */}
+                <div className="flex items-center gap-3 w-full justify-center">
+                  <div className="w-32 h-32 rounded-2xl overflow-hidden bg-white shadow-lg ring-2 ring-[#F97316]/30 shrink-0">
+                    <img src={logoBtp} alt="Logo ALCILE SERVICE BTP" className="w-full h-full object-cover" />
+                  </div>
+                  <div className="w-px h-20 rounded-full bg-white/20" />
+                  <div className="w-32 h-32 rounded-2xl overflow-hidden bg-white shadow-lg ring-2 ring-white/20 shrink-0">
+                    <img src={logoFormation} alt="Logo ALCILE SERVICE FORMATION" className="w-full h-full object-cover" />
+                  </div>
                 </div>
                 <div className="w-full bg-white/90 backdrop-blur-sm rounded-2xl px-4 py-3 text-center">
-                  <p className="font-black text-[#0A2558] text-sm leading-tight">ALCILE SERVICE FORMATION</p>
-                  <p className="text-[#F97316] text-xs font-semibold mt-0.5">Centre agréé · Ouédo, Abomey-Calavi</p>
+                  <p className="font-black text-[#0A2558] text-xs leading-tight">ALCILE SERVICE BTP &amp; FORMATION</p>
+                  <p className="text-[#F97316] text-[11px] font-semibold mt-0.5">Centre agréé · Ouédo, Abomey-Calavi</p>
                 </div>
               </div>
             </div>

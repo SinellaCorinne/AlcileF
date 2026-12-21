@@ -7,7 +7,7 @@ const infoItems = [
   {
     icon: Phone,
     label: 'Téléphone',
-    lines: ['+229 01 97 46 29 05', '+229 01 44 42 95 40'],
+    lines: ['+229 01 97 46 29 05', '+229 01 95 95 98 25'],
     href: 'tel:+22901974629​05',
     color: 'bg-blue-50 text-blue-600',
   },
@@ -29,7 +29,7 @@ const infoItems = [
   {
     icon: Clock,
     label: 'Horaires',
-    lines: ['Lundi — Vendredi', '7 h 00 → 17 h 30'],
+    lines: ['Lundi — Vendredi', '7 h 30 → 17 h 30'],
     color: 'bg-purple-50 text-purple-600',
   },
 ];

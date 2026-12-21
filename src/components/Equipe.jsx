@@ -1,5 +1,16 @@
 import { useInView } from '../hooks/useInView';
 
+/* ── Photos administration ── */
+import photoDRH        from '../assets/images/photos/DRH.jpeg';
+import photoComptable  from '../assets/images/photos/Comptable.jpeg';
+import photoSurveillant from '../assets/images/photos/Surveillant_general_du_centre.jpeg';
+import photoSecretaire from '../assets/images/photos/secretaire_administrative.jpeg';
+import photoDirAZA     from '../assets/images/photos/Directeur AZA.jpeg';
+import photoDirEtudes  from '../assets/images/photos/Directrice des etudes.jpeg';
+import photoDirHector  from '../assets/images/photos/Daniel Hector AZA.jpeg';
+import photoMaraine    from '../assets/images/photos/Maraine.jpeg';
+import photoPCA        from '../assets/images/photos/PCA.jpeg';
+
 /* ── Direction (6 membres) ── */
 const direction = [
   {
@@ -7,6 +18,7 @@ const direction = [
     poste: 'Directeur Fondateur',
     sub: 'Électricien de profession',
     initiales: 'AG',
+    photo: photoDirAZA,
     accent: '#0A2558',
     accentLight: '#e8eef8',
     gradient: 'linear-gradient(135deg, #0A2558 0%, #163070 100%)',
@@ -16,6 +28,7 @@ const direction = [
     poste: "Président du Conseil d'Administration",
     sub: 'Administration générale',
     initiales: 'LA',
+    photo: photoPCA,
     accent: '#7c3aed',
     accentLight: '#ede9fe',
     gradient: 'linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%)',
@@ -25,6 +38,7 @@ const direction = [
     poste: "Membre du Conseil d'Administration",
     sub: 'Administration',
     initiales: 'MV',
+    photo: photoMaraine,
     accent: '#db2777',
     accentLight: '#fce7f3',
     gradient: 'linear-gradient(135deg, #ec4899 0%, #be185d 100%)',
@@ -34,6 +48,7 @@ const direction = [
     poste: 'Directrice des Études',
     sub: 'Pédagogie & Formation',
     initiales: 'GA',
+    photo: photoDirEtudes,
     accent: '#0891b2',
     accentLight: '#e0f2fe',
     gradient: 'linear-gradient(135deg, #06b6d4 0%, #0891b2 100%)',
@@ -43,6 +58,7 @@ const direction = [
     poste: 'Directeur Technique',
     sub: 'Filière Électricité',
     initiales: 'DV',
+    photo: null,
     accent: '#d97706',
     accentLight: '#fef3c7',
     gradient: 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)',
@@ -52,6 +68,7 @@ const direction = [
     poste: 'Directeur Technique',
     sub: 'Plomberie & Froid',
     initiales: 'DH',
+    photo: photoDirHector,
     accent: '#059669',
     accentLight: '#d1fae5',
     gradient: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
@@ -60,12 +77,12 @@ const direction = [
 
 /* ── Administration ── */
 const admin = [
-  { nom: 'Annette BESSANH',      poste: 'DRH & Assistante de Direction', initiales: 'AB', color: '#6366f1', bg: '#eef2ff' },
-  { nom: 'Hamoudath DJALADO',    poste: 'Secrétaire administrative',      initiales: 'HD', color: '#0A2558', bg: '#e8eef8' },
-  { nom: 'Donatien AMOUSSOU',    poste: 'Surveillant général',            initiales: 'DA', color: '#0891b2', bg: '#e0f2fe' },
-  { nom: 'Samuel BOTON',         poste: 'Comptable',                      initiales: 'SB', color: '#059669', bg: '#d1fae5' },
-  { nom: 'Charlotte DJITRINOU',  poste: 'Magasinière',                    initiales: 'CD', color: '#7c3aed', bg: '#ede9fe' },
-  { nom: 'Abariki HAMA',         poste: 'Gardien',                        initiales: 'AH', color: '#374151', bg: '#f1f5f9' },
+  { nom: 'Annette BESSANH',      poste: 'DRH & Assistante de Direction', initiales: 'AB', color: '#6366f1', bg: '#eef2ff', photo: photoDRH },
+  { nom: 'Hamoudath DJALADO',    poste: 'Secrétaire administrative',      initiales: 'HD', color: '#0A2558', bg: '#e8eef8', photo: photoSecretaire },
+  { nom: 'Donatien AMOUSSOU',    poste: 'Surveillant général',            initiales: 'DA', color: '#0891b2', bg: '#e0f2fe', photo: photoSurveillant },
+  { nom: 'Samuel BOTON',         poste: 'Comptable',                      initiales: 'SB', color: '#059669', bg: '#d1fae5', photo: photoComptable },
+  { nom: 'Charlotte DJITRINOU',  poste: 'Magasinière',                    initiales: 'CD', color: '#7c3aed', bg: '#ede9fe', photo: null },
+  { nom: 'Abariki HAMA',         poste: 'Gardien',                        initiales: 'AH', color: '#374151', bg: '#f1f5f9', photo: null },
 ];
 
 /* ── Corps enseignant ── */
@@ -101,14 +118,20 @@ function DirectionCard({ p, delay }) {
         <div className="absolute -bottom-3 -left-3 w-16 h-16 rounded-full bg-white/8" />
       </div>
 
-      {/* Avatar chevauchant */}
+      {/* Avatar chevauchant — photo si dispo, sinon initiales */}
       <div className="flex justify-center" style={{ marginTop: '-2.5rem' }}>
-        <div
-          className="w-16 h-16 rounded-2xl flex items-center justify-center shadow-lg ring-4 ring-white font-black text-white text-base"
-          style={{ background: p.gradient }}
-        >
-          {p.initiales}
-        </div>
+        {p.photo ? (
+          <div className="w-16 h-16 rounded-2xl overflow-hidden shadow-lg ring-4 ring-white shrink-0">
+            <img src={p.photo} alt={p.nom} className="w-full h-full object-cover object-top" />
+          </div>
+        ) : (
+          <div
+            className="w-16 h-16 rounded-2xl flex items-center justify-center shadow-lg ring-4 ring-white font-black text-white text-base"
+            style={{ background: p.gradient }}
+          >
+            {p.initiales}
+          </div>
+        )}
       </div>
 
       {/* Texte */}
@@ -133,12 +156,19 @@ function PersonRow({ p, delay, visible }) {
       className={`reveal ${visible ? 'visible' : ''} flex items-center gap-3 bg-white rounded-2xl px-4 py-3.5 border border-slate-100 hover:shadow-md hover:-translate-y-0.5 transition-all`}
       style={{ transitionDelay: `${delay}ms` }}
     >
-      <div
-        className="w-9 h-9 rounded-xl flex items-center justify-center text-xs font-black shrink-0"
-        style={{ color: p.color, background: p.bg || '#f1f5f9' }}
-      >
-        {p.initiales || p.nom.charAt(0)}
-      </div>
+      {/* Photo ou initiales */}
+      {p.photo ? (
+        <div className="w-10 h-10 rounded-xl overflow-hidden shrink-0 ring-2 ring-slate-100">
+          <img src={p.photo} alt={p.nom} className="w-full h-full object-cover object-top" />
+        </div>
+      ) : (
+        <div
+          className="w-10 h-10 rounded-xl flex items-center justify-center text-xs font-black shrink-0"
+          style={{ color: p.color, background: p.bg || '#f1f5f9' }}
+        >
+          {p.initiales || p.nom.charAt(0)}
+        </div>
+      )}
       <div className="min-w-0 flex-1">
         <p className="font-semibold text-[#0A2558] text-sm truncate">{p.nom}</p>
         <p className="text-slate-400 text-xs mt-0.5 truncate">{p.poste || p.metier}</p>

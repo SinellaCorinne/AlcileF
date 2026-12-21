@@ -48,13 +48,13 @@
     max-width: 1200px;
     margin-left: auto;
     margin-right: auto;
-    padding-left: clamp(1.25rem, 4vw, 2.5rem);
-    padding-right: clamp(1.25rem, 4vw, 2.5rem);
+    padding-left: clamp(1.5rem, 5vw, 3rem);
+    padding-right: clamp(1.5rem, 5vw, 3rem);
   }
 
   .section-pad {
-    padding-top: clamp(5rem, 8vw, 7rem);
-    padding-bottom: clamp(5rem, 8vw, 7rem);
+    padding-top: clamp(5.5rem, 9vw, 8rem);
+    padding-bottom: clamp(5.5rem, 9vw, 8rem);
   }
 
   /* Section header */
@@ -81,19 +81,19 @@
 
   .title {
     font-family: "Poppins", system-ui, sans-serif;
-    font-size: clamp(1.9rem, 3.5vw, 2.75rem);
+    font-size: clamp(2rem, 3.5vw, 2.9rem);
     font-weight: 800;
     color: #0A2558;
-    line-height: 1.15;
+    line-height: 1.18;
     letter-spacing: -0.02em;
   }
   .title span { color: #F97316; }
 
   .lead {
     color: #64748b;
-    font-size: clamp(0.95rem, 1.5vw, 1.05rem);
-    line-height: 1.75;
-    max-width: 580px;
+    font-size: clamp(1rem, 1.6vw, 1.1rem);
+    line-height: 1.8;
+    max-width: 600px;
   }
 
   /* Buttons */
@@ -149,13 +149,14 @@
     background: #fff;
     border-radius: 20px;
     overflow: hidden;
-    border: 1px solid #e8edf5;
+    border: 1px solid #edf0f7;
     transition: transform 0.3s cubic-bezier(.22,1,.36,1),
                 box-shadow 0.3s cubic-bezier(.22,1,.36,1);
+    box-shadow: 0 1px 4px rgba(10,37,88,0.04);
   }
   .card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 20px 50px rgba(10,37,88,0.10);
+    transform: translateY(-5px);
+    box-shadow: 0 16px 40px rgba(10,37,88,0.09);
   }
 
   /* Inputs */
