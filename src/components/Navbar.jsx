@@ -3,14 +3,15 @@ import { Menu, X, Phone } from 'lucide-react';
 import logoImg from '../assets/logo.png';
 
 const links = [
-  { href: '#accueil',     label: 'Accueil' },
-  { href: '#actualites',  label: 'Actualités' },
-  { href: '#filieres',    label: 'Filières' },
-  { href: '#tarifs',      label: 'Tarifs' },
-  { href: '#partenaires', label: 'Partenaires' },
-  { href: '#galerie',     label: 'Galerie' },
-  { href: '#faq',         label: 'FAQ' },
-  { href: '#contact',     label: 'Contact' },
+  { href: '#accueil',      label: 'Accueil' },
+  { href: '#actualites',   label: 'Actualités' },
+  { href: '#filieres',     label: 'Filières' },
+  { href: '#tarifs',       label: 'Tarifs' },
+  { href: '#distinctions', label: 'Distinctions' },
+  { href: '#partenaires',  label: 'Partenaires' },
+  { href: '#galerie',      label: 'Galerie' },
+  { href: '#faq',          label: 'FAQ' },
+  { href: '#contact',      label: 'Contact' },
 ];
 
 export default function Navbar() {

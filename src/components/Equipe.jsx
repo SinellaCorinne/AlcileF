@@ -103,7 +103,7 @@ const formateurs = [
   { nom: 'Saturnin M. TAKOLODJOU',    metier: 'Menuiserie Bois & Alu.',  color: '#ea580c', bg: '#fff7ed' },
 ];
 
-/* ── Carte direction ── */
+/* ── Carte direction — grande photo portrait ── */
 function DirectionCard({ p, delay }) {
   const [ref, vis] = useInView();
   return (
@@ -112,33 +112,39 @@ function DirectionCard({ p, delay }) {
       className={`reveal-scale ${vis ? 'visible' : ''} group bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-100 hover:shadow-xl hover:-translate-y-2 transition-all duration-300`}
       style={{ transitionDelay: `${delay}ms` }}
     >
-      {/* Bande colorée */}
-      <div className="h-24 relative overflow-hidden" style={{ background: p.gradient }}>
-        <div className="absolute -top-5 -right-5 w-24 h-24 rounded-full bg-white/10" />
-        <div className="absolute -bottom-3 -left-3 w-16 h-16 rounded-full bg-white/8" />
-      </div>
-
-      {/* Avatar chevauchant — photo si dispo, sinon initiales */}
-      <div className="flex justify-center" style={{ marginTop: '-2.5rem' }}>
+      {/* Zone photo — grande, pleine largeur */}
+      <div className="relative overflow-hidden" style={{ height: '240px' }}>
         {p.photo ? (
-          <div className="w-16 h-16 rounded-2xl overflow-hidden shadow-lg ring-4 ring-white shrink-0">
-            <img src={p.photo} alt={p.nom} className="w-full h-full object-cover object-top" />
-          </div>
+          <img
+            src={p.photo}
+            alt={p.nom}
+            className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+          />
         ) : (
+          /* Pas de photo : fond dégradé avec grandes initiales */
           <div
-            className="w-16 h-16 rounded-2xl flex items-center justify-center shadow-lg ring-4 ring-white font-black text-white text-base"
+            className="w-full h-full flex items-center justify-center"
             style={{ background: p.gradient }}
           >
-            {p.initiales}
+            <div className="flex flex-col items-center gap-2">
+              <div className="w-24 h-24 rounded-full bg-white/20 flex items-center justify-center">
+                <span className="text-white font-black text-4xl">{p.initiales}</span>
+              </div>
+            </div>
           </div>
         )}
+        {/* Bande colorée en bas de l'image */}
+        <div
+          className="absolute bottom-0 left-0 right-0 h-1"
+          style={{ background: p.gradient }}
+        />
       </div>
 
       {/* Texte */}
-      <div className="px-4 pb-5 pt-2 text-center">
+      <div className="px-5 py-4 text-center">
         <p className="font-black text-[#0A2558] text-sm leading-tight">{p.nom}</p>
         <span
-          className="inline-block mt-2 text-[11px] font-bold px-2.5 py-1 rounded-full leading-tight"
+          className="inline-block mt-2 text-[11px] font-bold px-3 py-1.5 rounded-full leading-tight"
           style={{ color: p.accent, background: p.accentLight }}
         >
           {p.poste}
@@ -158,12 +164,12 @@ function PersonRow({ p, delay, visible }) {
     >
       {/* Photo ou initiales */}
       {p.photo ? (
-        <div className="w-10 h-10 rounded-xl overflow-hidden shrink-0 ring-2 ring-slate-100">
+        <div className="w-14 h-14 rounded-xl overflow-hidden shrink-0 ring-2 ring-slate-100">
           <img src={p.photo} alt={p.nom} className="w-full h-full object-cover object-top" />
         </div>
       ) : (
         <div
-          className="w-10 h-10 rounded-xl flex items-center justify-center text-xs font-black shrink-0"
+          className="w-14 h-14 rounded-xl flex items-center justify-center text-sm font-black shrink-0"
           style={{ color: p.color, background: p.bg || '#f1f5f9' }}
         >
           {p.initiales || p.nom.charAt(0)}

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { X, ChevronLeft, ChevronRight, Trophy } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight, Award } from 'lucide-react';
 import { useInView } from '../hooks/useInView';
 
 /* Import de toutes les distinctions */
@@ -43,13 +43,14 @@ export default function Distinctions() {
 
         {/* Header */}
         <div ref={refTitle} className={`text-center mb-14 reveal ${visTitle ? 'visible' : ''}`}>
-          <p className="eyebrow">Reconnaissance</p>
+          <p className="eyebrow">Remises de distinctions</p>
           <h2 className="title">
-            Nos <span>distinctions</span>
+            Distinctions <span>décernées</span>
           </h2>
           <p className="lead mx-auto mt-4 text-center">
-            Les récompenses, certifications et reconnaissances
-            obtenues par le centre et ses apprenants.
+            ALCILE SERVICE FORMATION récompense les entreprises partenaires,
+            les acteurs du secteur et les personnalités qui soutiennent
+            la formation professionnelle au Bénin.
           </p>
         </div>
 
@@ -73,7 +74,7 @@ export default function Distinctions() {
                   loading="lazy"
                 />
                 <div className="absolute inset-0 bg-[#0A2558]/0 group-hover:bg-[#0A2558]/30 transition-all flex items-center justify-center">
-                  <Trophy size={22} className="text-white opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <Award size={22} className="text-white opacity-0 group-hover:opacity-100 transition-opacity" />
                 </div>
               </button>
             );
